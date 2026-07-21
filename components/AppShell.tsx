@@ -5,6 +5,7 @@ type NavItem = { href: string; label: string; icon: string };
 
 const STUDENT_NAV: NavItem[] = [
   { href: "/student", label: "Dashboard", icon: "home" },
+  { href: "/curriculum", label: "Curriculum", icon: "layers" },
   { href: "/student/profile", label: "Brain Profile", icon: "brain" },
   { href: "/lesson/l-derivatives", label: "Lessons", icon: "book" },
   { href: "/quiz/l-derivatives", label: "Quizzes", icon: "check" },
@@ -12,6 +13,7 @@ const STUDENT_NAV: NavItem[] = [
 
 const TEACHER_NAV: NavItem[] = [
   { href: "/teacher", label: "Overview", icon: "home" },
+  { href: "/curriculum?role=teacher", label: "Curriculum", icon: "layers" },
   { href: "/teacher#upload", label: "Create lesson", icon: "upload" },
   { href: "/teacher#analytics", label: "Analytics", icon: "chart" },
   { href: "/teacher#roster", label: "Students", icon: "users" },
@@ -27,6 +29,7 @@ function Icon({ name }: { name: string }) {
     case "upload": return <svg {...common} viewBox="0 0 24 24"><path d="M12 15V4" /><path d="m7 9 5-5 5 5" /><path d="M4 20h16" /></svg>;
     case "chart": return <svg {...common} viewBox="0 0 24 24"><path d="M4 20V6" /><path d="M4 20h16" /><path d="M8 20v-6" /><path d="M13 20V9" /><path d="M18 20v-9" /></svg>;
     case "users": return <svg {...common} viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M4 20a5 5 0 0 1 10 0" /><path d="M16 6a3 3 0 0 1 0 6" /><path d="M18 20a5 5 0 0 0-3-4.6" /></svg>;
+    case "layers": return <svg {...common} viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></svg>;
     default: return null;
   }
 }
