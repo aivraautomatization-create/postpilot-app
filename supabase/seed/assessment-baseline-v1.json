@@ -1,0 +1,225 @@
+{
+  "slug": "baseline-v1",
+  "title": "GradeAI Learning Profile Assessment",
+  "version": 1,
+  "grade_band": "8-12",
+  "language": "en",
+  "variants": {
+    "full": ["memory_learn", "focus", "comprehension", "numeracy", "critical_thinking", "ethics", "metacognition", "ai_literacy", "subjects", "memory_recall", "creativity"],
+    "quick": ["memory_learn", "comprehension", "critical_thinking", "ai_literacy", "memory_recall"]
+  },
+  "modules": [
+    {
+      "id": "memory_learn",
+      "title": "Memory — Learn",
+      "type": "stimulus",
+      "time_limit_s": 120,
+      "instructions": "Read this card carefully. You will be asked about it later — you won't see it again.",
+      "stimulus": {
+        "id": "ml-1",
+        "title": "Six moments in the history of AI",
+        "facts": [
+          "1950 — Alan Turing proposes the 'imitation game', later called the Turing Test.",
+          "1956 — The term 'artificial intelligence' is coined at the Dartmouth workshop.",
+          "1997 — IBM's Deep Blue defeats world chess champion Garry Kasparov.",
+          "2012 — A deep neural network wins the ImageNet competition, starting the deep learning era.",
+          "2016 — AlphaGo defeats Go champion Lee Sedol.",
+          "2022 — ChatGPT is released to the public."
+        ]
+      }
+    },
+    {
+      "id": "focus",
+      "title": "Focus Sprint",
+      "type": "timed",
+      "time_limit_s": 180,
+      "instructions": "Answer as many as you can, as fast as you can. Accuracy and speed both count.",
+      "dimension": "attention",
+      "items": [
+        { "id": "fs-1", "type": "mcq", "prompt": "How many vowels are in the word EDUCATION?", "choices": ["3", "4", "5", "6"], "answer": 2, "difficulty": 1 },
+        { "id": "fs-2", "type": "mcq", "prompt": "Which sequence matches: 7 - 2 - 9 - 4?", "choices": ["7-2-9-4", "7-2-4-9", "2-7-9-4", "7-9-2-4"], "answer": 0, "difficulty": 1 },
+        { "id": "fs-3", "type": "mcq", "prompt": "Which word is the odd one out?", "choices": ["Triangle", "Square", "Circle", "Cube"], "answer": 3, "difficulty": 1 },
+        { "id": "fs-4", "type": "mcq", "prompt": "12 + 7 − 5 = ?", "choices": ["12", "13", "14", "15"], "answer": 2, "difficulty": 1 },
+        { "id": "fs-5", "type": "mcq", "prompt": "Which of these is spelled the same forwards and backwards?", "choices": ["LEVEL", "LATER", "LEMON", "LOYAL"], "answer": 0, "difficulty": 1 },
+        { "id": "fs-6", "type": "mcq", "prompt": "How many times does the letter S appear in 'ASSESSMENTS'?", "choices": ["3", "4", "5", "6"], "answer": 2, "difficulty": 2 },
+        { "id": "fs-7", "type": "mcq", "prompt": "Which number continues the pattern: 2, 4, 8, 16, …?", "choices": ["18", "24", "30", "32"], "answer": 3, "difficulty": 1 },
+        { "id": "fs-8", "type": "mcq", "prompt": "Which pair are exact matches?", "choices": ["b6d9 / b69d", "x4k2 / x4k2", "m8n3 / m8m3", "p5q7 / p5g7"], "answer": 1, "difficulty": 2 },
+        { "id": "fs-9", "type": "mcq", "prompt": "If today is Wednesday, what day was it 2 days ago?", "choices": ["Sunday", "Monday", "Tuesday", "Friday"], "answer": 1, "difficulty": 1 },
+        { "id": "fs-10", "type": "mcq", "prompt": "Which word can follow 'BOOK' to make a real word?", "choices": ["CASE", "TREE", "MOON", "RAIN"], "answer": 0, "difficulty": 1 },
+        { "id": "fs-11", "type": "mcq", "prompt": "Count the even numbers: 3, 8, 5, 12, 7, 6, 9", "choices": ["2", "3", "4", "5"], "answer": 1, "difficulty": 2 },
+        { "id": "fs-12", "type": "mcq", "prompt": "Which sequence is in alphabetical order?", "choices": ["kite, kind, king", "kind, king, kite", "king, kind, kite", "kite, king, kind"], "answer": 1, "difficulty": 2 }
+      ]
+    },
+    {
+      "id": "comprehension",
+      "title": "Reading Lab",
+      "type": "standard",
+      "time_limit_s": 300,
+      "dimension": "comprehension",
+      "passage": "Your memory is not a recording device — it is a reconstruction engine. When you learn something new, the connection in your brain is fragile, and most of it fades within days. Scientists call this the forgetting curve. But the curve can be flattened. Each time you actively retrieve a memory — by testing yourself rather than rereading — the connection is rebuilt stronger than before. This is why cramming feels effective but fails: the information is available tonight and gone by next week. Spacing practice over days, and forcing your brain to pull the answer out rather than passively recognize it, is the most reliably effective study technique researchers have found. In other words, the effort of remembering is not a sign that studying is failing. It is the studying.",
+      "items": [
+        { "id": "rc-1", "type": "mcq", "prompt": "What is the main idea of the passage?", "choices": ["Memory works like a video recording", "Actively retrieving memories over time strengthens them", "Cramming is the fastest way to learn", "Scientists cannot explain forgetting"], "answer": 1, "concept": "main-idea", "difficulty": 1 },
+        { "id": "rc-2", "type": "mcq", "prompt": "According to the passage, why does cramming fail?", "choices": ["It takes too much time", "The information fades soon after", "It requires a teacher", "It only works for math"], "answer": 1, "concept": "detail", "difficulty": 1 },
+        { "id": "rc-3", "type": "mcq", "prompt": "In this passage, 'flattened' most nearly means…", "choices": ["destroyed", "made less steep", "made smoother to touch", "ignored"], "answer": 1, "concept": "vocabulary-in-context", "difficulty": 2 },
+        { "id": "rc-4", "type": "mcq", "prompt": "The passage implies that a student who struggles to recall an answer during self-testing should…", "choices": ["switch to rereading notes", "see the struggle as part of effective learning", "conclude the topic is too hard", "study only right before the exam"], "answer": 1, "concept": "inference", "difficulty": 2 },
+        { "id": "rc-5", "type": "mcq", "prompt": "Which study plan best applies the passage's advice?", "choices": ["Reread the chapter five times the night before", "Highlight every important sentence once", "Self-quiz today, in two days, and next week", "Listen to the lecture recording while sleeping"], "answer": 2, "concept": "application", "difficulty": 2 }
+      ]
+    },
+    {
+      "id": "numeracy",
+      "title": "Number Sense",
+      "type": "adaptive",
+      "time_limit_s": 360,
+      "dimension": "numeracy",
+      "seeds_subject": "math",
+      "routing": { "core_pool": ["nm-1", "nm-2", "nm-3", "nm-4"], "threshold_correct": 3, "if_at_or_above": "hard", "if_below": "support", "hard_weight": 1.5 },
+      "items": [
+        { "id": "nm-1", "type": "mcq", "stage": "core", "prompt": "A jacket costs $80 and is discounted 25%. What is the sale price?", "choices": ["$55", "$60", "$65", "$75"], "answer": 1, "concept": "percentages", "difficulty": 2, "confidence": true },
+        { "id": "nm-2", "type": "mcq", "stage": "core", "prompt": "If 3x + 5 = 20, then x = ?", "choices": ["3", "5", "7", "15"], "answer": 1, "concept": "linear-equations", "difficulty": 2, "confidence": true },
+        { "id": "nm-3", "type": "mcq", "stage": "core", "prompt": "A recipe for 4 people uses 300g of pasta. How much pasta for 10 people?", "choices": ["600g", "700g", "750g", "900g"], "answer": 2, "concept": "ratios", "difficulty": 2 },
+        { "id": "nm-4", "type": "mcq", "stage": "core", "prompt": "A class's quiz scores are 60, 70, 70, 80, 100. What is the mean score?", "choices": ["70", "74", "76", "80"], "answer": 2, "concept": "averages", "difficulty": 2, "confidence": true },
+        { "id": "nm-h1", "type": "mcq", "stage": "hard", "prompt": "A population of bacteria doubles every 3 hours. Starting at 500, how many after 12 hours?", "choices": ["2,000", "4,000", "6,000", "8,000"], "answer": 3, "concept": "exponential-growth", "difficulty": 3, "confidence": true },
+        { "id": "nm-h2", "type": "mcq", "stage": "hard", "prompt": "A bag has 3 red and 5 blue marbles. You draw two without replacement. P(both red)?", "choices": ["3/28", "9/64", "3/32", "1/8"], "answer": 0, "concept": "probability", "difficulty": 3 },
+        { "id": "nm-h3", "type": "mcq", "stage": "hard", "prompt": "If y is inversely proportional to x, and y = 12 when x = 4, what is y when x = 6?", "choices": ["6", "8", "10", "18"], "answer": 1, "concept": "proportionality", "difficulty": 3 },
+        { "id": "nm-s1", "type": "mcq", "stage": "support", "prompt": "Which fraction is largest?", "choices": ["1/3", "2/5", "1/2", "3/8"], "answer": 2, "concept": "fractions", "difficulty": 1 },
+        { "id": "nm-s2", "type": "mcq", "stage": "support", "prompt": "What is 15% of 200?", "choices": ["15", "20", "30", "35"], "answer": 2, "concept": "percentages", "difficulty": 1 },
+        { "id": "nm-s3", "type": "mcq", "stage": "support", "prompt": "48 ÷ 6 + 2 × 3 = ?", "choices": ["14", "18", "24", "30"], "answer": 0, "concept": "order-of-operations", "difficulty": 1 }
+      ]
+    },
+    {
+      "id": "critical_thinking",
+      "title": "Think It Through",
+      "type": "standard",
+      "time_limit_s": 360,
+      "dimension": "critical_thinking",
+      "items": [
+        { "id": "ct-1", "type": "mcq", "prompt": "All planets orbit a star. Neptune is a planet. Which conclusion MUST be true?", "choices": ["Neptune is the largest planet", "Neptune orbits a star", "All stars have planets", "Neptune orbits the Sun"], "answer": 1, "concept": "deductive-reasoning", "difficulty": 1, "confidence": true },
+        { "id": "ct-2", "type": "mcq", "prompt": "\"Our school should extend lunch break, because students who eat slowly get better grades.\" Which hidden assumption does this argument rely on?", "choices": ["All students eat lunch at school", "Eating slowly causes the better grades", "Teachers also want longer breaks", "Grades are the only thing that matters"], "answer": 1, "concept": "hidden-assumptions", "difficulty": 2, "confidence": true },
+        { "id": "ct-3", "type": "mcq", "prompt": "Cities with more ice cream sales have more drownings. What is the most reasonable explanation?", "choices": ["Ice cream causes drowning", "Drownings increase ice cream sales", "Hot weather increases both", "The data must be fake"], "answer": 2, "concept": "correlation-vs-causation", "difficulty": 2, "confidence": true },
+        { "id": "ct-4", "type": "mcq", "prompt": "Which is the STRONGEST evidence that a new study app improves grades?", "choices": ["The app has 5-star reviews", "Its ad says 'proven by science'", "A randomized trial: students assigned the app outscored a control group", "Your friend used it and got an A"], "answer": 2, "concept": "evidence-evaluation", "difficulty": 2 },
+        { "id": "ct-5", "type": "mcq", "prompt": "\"You can't trust Maya's argument about recycling — she failed chemistry.\" What is the flaw in this reasoning?", "choices": ["It attacks the person instead of the argument", "It uses too many statistics", "It is circular reasoning", "It appeals to tradition"], "answer": 0, "concept": "logical-fallacies", "difficulty": 2 },
+        { "id": "ct-6", "type": "mcq", "prompt": "For a school report on a recent scientific discovery, which source is most reliable?", "choices": ["A viral social media thread", "A peer-reviewed journal article", "A website selling a related product", "An anonymous forum comment"], "answer": 1, "concept": "source-reliability", "difficulty": 1 }
+      ]
+    },
+    {
+      "id": "ethics",
+      "title": "Gray Areas",
+      "type": "open",
+      "time_limit_s": 300,
+      "dimension": "ethical_reasoning",
+      "instructions": "There is no 'right answer' here. You are scored on how well you reason — the people affected, the trade-offs, and how clearly you support your view. 3–6 sentences each.",
+      "items": [
+        {
+          "id": "et-1",
+          "type": "open",
+          "prompt": "Your teacher allows using AI tools for homework 'as a study aid, not to do the work for you.' Your classmate pastes the entire assignment into an AI, submits its answer word-for-word, and gets the best grade in class. Is what they did wrong? What should the rule actually be, and why?",
+          "concept": "academic-integrity",
+          "rubric": {
+            "stakeholders": "Names at least two affected parties (e.g., the classmate, other students, the teacher, the classmate's own learning). 0-25.",
+            "tradeoffs": "Weighs at least two competing considerations (e.g., fairness vs. AI as a legitimate tool, rule text vs. rule intent). 0-25.",
+            "position": "Takes a clear position with at least one supporting reason. 0-25.",
+            "coherence": "The reasoning is internally consistent and stays on topic. 0-25."
+          }
+        },
+        {
+          "id": "et-2",
+          "type": "open",
+          "prompt": "Your school gets money for one project: new laptops for the coding club (20 students who use them weekly) or repairing the library roof (used by everyone, but only during exams). The principal asks students to vote. How should the school decide, and which would you choose?",
+          "concept": "resource-allocation",
+          "rubric": {
+            "stakeholders": "Names at least two affected groups and how each is impacted. 0-25.",
+            "tradeoffs": "Weighs depth of benefit for few vs. breadth of benefit for many, or short-term vs. long-term. 0-25.",
+            "position": "Takes a clear position with at least one supporting reason. 0-25.",
+            "coherence": "The reasoning is internally consistent and stays on topic. 0-25."
+          }
+        }
+      ]
+    },
+    {
+      "id": "metacognition",
+      "title": "How You Study",
+      "type": "likert",
+      "time_limit_s": 180,
+      "dimension": "metacognition_self_report",
+      "instructions": "How true is each statement for you? 1 = never true, 5 = always true. There are no right answers — honest answers make your learning plan better.",
+      "scale": { "min": 1, "max": 5, "labels": ["Never", "Rarely", "Sometimes", "Often", "Always"] },
+      "items": [
+        { "id": "mc-1", "type": "likert", "prompt": "Before studying, I decide what I want to accomplish in that session.", "facet": "planning" },
+        { "id": "mc-2", "type": "likert", "prompt": "I test myself on material instead of just rereading it.", "facet": "self-testing" },
+        { "id": "mc-3", "type": "likert", "prompt": "While reading, I notice when I've stopped understanding and go back.", "facet": "monitoring" },
+        { "id": "mc-4", "type": "likert", "prompt": "I put my phone out of reach when I study.", "facet": "distraction-management" },
+        { "id": "mc-5", "type": "likert", "prompt": "I review material again a few days after first learning it.", "facet": "spacing" },
+        { "id": "mc-6", "type": "likert", "prompt": "I get distracted within the first 10 minutes of studying.", "facet": "distraction-management", "reverse": true },
+        { "id": "mc-7", "type": "likert", "prompt": "When a topic is hard, I believe I can get better at it with practice.", "facet": "improvement-belief" },
+        { "id": "mc-8", "type": "likert", "prompt": "I explain topics out loud (to myself or others) to check my understanding.", "facet": "self-testing" }
+      ]
+    },
+    {
+      "id": "ai_literacy",
+      "title": "AI & the Modern World",
+      "type": "standard",
+      "time_limit_s": 240,
+      "dimension": "ai_literacy",
+      "items": [
+        { "id": "ai-1", "type": "mcq", "prompt": "When a chatbot like ChatGPT answers a question, what is it fundamentally doing?", "choices": ["Searching a database of verified facts", "Predicting likely text based on patterns in its training data", "Asking a human expert behind the scenes", "Copying the top result from Google"], "answer": 1, "concept": "how-llms-work", "difficulty": 2, "confidence": true },
+        { "id": "ai-2", "type": "mcq", "prompt": "An AI gives you a confident, detailed answer with a source citation. What should you assume?", "choices": ["Confident answers with citations are always accurate", "The answer and even the citation could be invented — verify important claims", "AI never makes up sources", "It is accurate if the AI is a paid version"], "answer": 1, "concept": "hallucination-awareness", "difficulty": 2, "confidence": true },
+        { "id": "ai-3", "type": "mcq", "prompt": "Which prompt will get the most useful help for learning?", "choices": ["'Do my homework'", "'Explain photosynthesis'", "'I'm confused about how light reactions differ from the Calvin cycle — explain the difference with an analogy, then quiz me'", "'Write 500 words about plants'"], "answer": 2, "concept": "prompting", "difficulty": 1 },
+        { "id": "ai-4", "type": "mcq", "prompt": "You see a shocking video of a politician online. What is the best FIRST step before sharing it?", "choices": ["Share it quickly before it's taken down", "Check whether reliable news sources report the same event", "Assume it's real if it has many views", "Ask the friend who sent it"], "answer": 1, "concept": "synthetic-media", "difficulty": 1, "confidence": true },
+        { "id": "ai-5", "type": "mcq", "prompt": "Which is safest to share with a public AI chatbot?", "choices": ["Your home address for 'better recommendations'", "Your password so it can 'check if it's strong'", "A general question about a math concept", "A photo of your ID card"], "answer": 2, "concept": "data-privacy", "difficulty": 1 },
+        { "id": "ai-6", "type": "mcq", "prompt": "Which use of AI for schoolwork best supports actually learning?", "choices": ["Submitting AI-written essays as your own", "Having AI explain your mistakes after you attempt problems yourself", "Letting AI take your online quizzes", "Paraphrasing AI answers to avoid detection"], "answer": 1, "concept": "ai-for-learning", "difficulty": 1 }
+      ]
+    },
+    {
+      "id": "subjects",
+      "title": "Subject Snapshots",
+      "type": "standard",
+      "time_limit_s": 300,
+      "dimension": null,
+      "items": [
+        { "id": "sc-1", "type": "mcq", "subject": "science", "prompt": "In photosynthesis, plants primarily convert…", "choices": ["Oxygen into carbon dioxide", "Light energy into chemical energy", "Soil into food", "Water into oxygen only"], "answer": 1, "concept": "photosynthesis", "difficulty": 1, "confidence": true },
+        { "id": "sc-2", "type": "mcq", "subject": "science", "prompt": "In an experiment testing whether a fertilizer helps plants grow, the group of plants WITHOUT fertilizer is called the…", "choices": ["Variable group", "Control group", "Placebo group", "Random group"], "answer": 1, "concept": "scientific-method", "difficulty": 1 },
+        { "id": "sc-3", "type": "mcq", "subject": "science", "prompt": "When water boils, the change from liquid to gas is called…", "choices": ["Condensation", "Sublimation", "Evaporation", "Precipitation"], "answer": 2, "concept": "states-of-matter", "difficulty": 1 },
+        { "id": "sc-4", "type": "mcq", "subject": "science", "prompt": "You push a shopping cart and it accelerates. If you push twice as hard (same cart), the acceleration…", "choices": ["Stays the same", "Halves", "Doubles", "Becomes zero"], "answer": 2, "concept": "newtons-laws", "difficulty": 2, "confidence": true },
+        { "id": "ln-1", "type": "mcq", "subject": "language", "prompt": "Choose the correctly written sentence.", "choices": ["Their going to the park later.", "There going to the park later.", "They're going to the park later.", "Theyre going to the park later."], "answer": 2, "concept": "grammar", "difficulty": 1 },
+        { "id": "ln-2", "type": "mcq", "subject": "language", "prompt": "\"The evidence was compelling, so the jury reached a verdict quickly.\" 'Compelling' most nearly means…", "choices": ["Confusing", "Convincing", "Lengthy", "Illegal"], "answer": 1, "concept": "vocabulary", "difficulty": 2 },
+        { "id": "ln-3", "type": "mcq", "subject": "language", "prompt": "Which sentence states an OPINION rather than a fact?", "choices": ["The library opens at 8 a.m.", "Poetry is the most beautiful form of writing.", "The book has 320 pages.", "The author was born in 1985."], "answer": 1, "concept": "fact-vs-opinion", "difficulty": 1, "confidence": true },
+        { "id": "ln-4", "type": "mcq", "subject": "language", "prompt": "What is the main purpose of a thesis statement in an essay?", "choices": ["To list every source used", "To state the essay's central claim", "To summarize the conclusion word-for-word", "To make the essay longer"], "answer": 1, "concept": "essay-structure", "difficulty": 2 }
+      ]
+    },
+    {
+      "id": "memory_recall",
+      "title": "Memory — Recall",
+      "type": "standard",
+      "time_limit_s": 120,
+      "dimension": "retention",
+      "instructions": "These questions are about the fact card you read at the very beginning. Answer from memory.",
+      "items": [
+        { "id": "mr-1", "type": "mcq", "prompt": "Who proposed the 'imitation game' in 1950?", "choices": ["Alan Turing", "Garry Kasparov", "Lee Sedol", "John McCarthy"], "answer": 0, "concept": "ai-history", "difficulty": 2 },
+        { "id": "mr-2", "type": "mcq", "prompt": "The term 'artificial intelligence' was coined at a workshop held at…", "choices": ["Oxford", "MIT", "Dartmouth", "Stanford"], "answer": 2, "concept": "ai-history", "difficulty": 2 },
+        { "id": "mr-3", "type": "mcq", "prompt": "In 1997, Deep Blue defeated a world champion at which game?", "choices": ["Go", "Chess", "Checkers", "Poker"], "answer": 1, "concept": "ai-history", "difficulty": 1 },
+        { "id": "mr-4", "type": "mcq", "prompt": "In what year was ChatGPT released to the public?", "choices": ["2018", "2020", "2022", "2024"], "answer": 2, "concept": "ai-history", "difficulty": 1 }
+      ]
+    },
+    {
+      "id": "creativity",
+      "title": "Idea Storm",
+      "type": "open",
+      "optional": true,
+      "time_limit_s": 120,
+      "dimension": "creativity",
+      "items": [
+        {
+          "id": "cr-1",
+          "type": "open",
+          "prompt": "List as many different uses as you can think of for a school ID card — ordinary or wildly inventive. One per line. You have 2 minutes.",
+          "concept": "divergent-thinking",
+          "rubric": {
+            "fluency": "Count of distinct, plausible uses (cap 10). Scaled 0-40.",
+            "flexibility": "Number of distinct categories of use (identification, tool, art, game, ...). Scaled 0-30.",
+            "originality": "Presence of uses that go beyond the obvious (identification, library checkout, door access). Scaled 0-30."
+          }
+        }
+      ]
+    }
+  ]
+}
