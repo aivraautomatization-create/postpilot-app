@@ -5,6 +5,7 @@ import {
   Quiz,
   OpenAnswerGrade,
   Recommendation,
+  StudyPlan,
 } from "./schemas";
 import { hasOpenAI } from "./env";
 
@@ -99,6 +100,31 @@ export async function gradeOpenAnswer(
     "grade",
     system,
     `Concept: ${concept}\nRubric: ${rubric}\nQuestion: ${question}\nStudent answer: ${answer}`
+  );
+}
+
+export async function generateStudyPlan(
+  studentName: string,
+  profileDirective: string,
+  weakAreas: { subject: string; concept: string; score: number; target: number }[]
+) {
+  const system =
+    "You are an encouraging, evidence-based learning coach. Build a personalized study plan for a student " +
+    "who is falling behind in the listed concepts. Return JSON {greeting, intro, recommendations[], weeklyRhythm[]}. " +
+    "Greeting is warm and direct ('Hey <name>, here are some things we believe will help you'). " +
+    "Each recommendation: {subject, concept, currentScore, targetScore, diagnosis, actions[3-4]}. " +
+    "Each action: {text (an EXACT drill startable in 5 minutes — never 'practice more'), technique (a named " +
+    "learning-science method: retrieval practice, spaced repetition, interleaving, self-explanation, worked-example " +
+    "study, dual coding, Feynman technique), why (why it fits this student), timeMin (5-25)}. " +
+    "weeklyRhythm is a 5-item Mon-Fri cadence that spaces and interleaves the concepts. Adapt everything to the learner.";
+  return structured(
+    StudyPlan,
+    "study_plan",
+    system,
+    `Student: ${studentName}\nProfile: ${profileDirective}\n\nFalling behind in:\n` +
+      weakAreas
+        .map((w) => `- ${w.subject} · ${w.concept}: ${w.score}% (target ${w.target}%)`)
+        .join("\n")
   );
 }
 

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { BarRow, Ring } from "@/components/charts";
+import { StudyPlanSection } from "@/components/StudyPlan";
+import { DEMO_STUDY_PLAN } from "@/lib/study-plan";
 import {
   DEMO_LESSONS,
   DEMO_MASTERY,
@@ -51,6 +53,9 @@ export default function StudentDashboard() {
           <Link href="/lesson/l-loops" className="btn btn-primary text-sm">Reopen Loops →</Link>
         </div>
       </div>
+
+      {/* Personalized study plan — exact actions for weak areas */}
+      <StudyPlanSection plan={DEMO_STUDY_PLAN} />
 
       <div className="mt-6 grid lg:grid-cols-3 gap-5">
         {/* Today's lessons */}

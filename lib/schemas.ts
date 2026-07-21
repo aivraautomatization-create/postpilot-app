@@ -42,6 +42,29 @@ export const Recommendation = z.object({
   reason: z.string(),
 });
 
+export const StudyAction = z.object({
+  text: z.string(),
+  technique: z.string(),
+  why: z.string(),
+  timeMin: z.number(),
+});
+
+export const StudyRecommendation = z.object({
+  subject: z.string(),
+  concept: z.string(),
+  currentScore: z.number(),
+  targetScore: z.number(),
+  diagnosis: z.string(),
+  actions: z.array(StudyAction).min(2).max(4),
+});
+
+export const StudyPlan = z.object({
+  greeting: z.string(),
+  intro: z.string(),
+  recommendations: z.array(StudyRecommendation),
+  weeklyRhythm: z.array(z.string()),
+});
+
 export type LessonPackageT = z.infer<typeof LessonPackage>;
 export type QuizT = z.infer<typeof Quiz>;
 export type QuizQuestionT = z.infer<typeof QuizQuestion>;
