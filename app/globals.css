@@ -1,42 +1,213 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-/* ─────────────────────────  Open Book design system  ────────────────────────
-   "Intelligent editorial" — clean paper, slate ink, deep-blue + royal accents
-   used as sharp highlights and soft atmospheric mesh (never flat blue-on-white
-   slop). Fraunces display / Hanken Grotesk UI.                             */
+@custom-variant dark (&:is(.dark *));
 
-@theme {
-  --font-display: var(--font-display), "Georgia", serif;
-  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
-
-  /* paper + ink */
-  --color-paper: #f8fafc;
-  --color-paper-raised: #ffffff;
-  --color-ink: #0f172a;
-  --color-ink-soft: #64748b;
-  --color-ink-faint: #94a3b8;
-  --color-line: #e2e8f0;
-
-  /* accents — Open Book blues */
-  --color-indigo: #194391;
-  --color-indigo-soft: #4169e1;
-  --color-violet: #4169e1;
-  --color-sky: #7ca3f5;
-  --color-mint: #12b981;
-  --color-amber: #f5a623;
-  --color-rose: #ef4444;
-
-  --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -12px rgba(15, 23, 42, 0.12);
-  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.05),
-    0 24px 48px -20px rgba(25, 67, 145, 0.22);
-}
+/* ───────────────────────────  Open Book design system  ──────────────────────
+   Premium editorial. Deep-blue signature (#194391) on slate/paper, restrained
+   and trustworthy. shadcn Tailwind-v4 token convention. Ships light + dark;
+   dark is the default. Fraunces display / Inter UI / JetBrains Mono figures.  */
 
 :root {
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
+  --radius: 0.5rem;
+
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  --primary: #194391;
+  --primary-foreground: #ffffff;
+  --secondary: #dce6f9;
+  --secondary-foreground: #194391;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #194391;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #e2e8f0;
+  --input: #ffffff;
+  --ring: #194391;
+
+  --chart-1: #194391;
+  --chart-2: #4169e1;
+  --chart-3: #7ca3f5;
+  --chart-4: #a5c2f9;
+  --chart-5: #dce6f9;
+
+  --sidebar: #f8fafc;
+  --sidebar-foreground: #1e293b;
+  --sidebar-primary: #194391;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dce6f9;
+  --sidebar-accent-foreground: #194391;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #194391;
+
+  /* raw shadow primitives (from palette) */
+  --shadow-color: #000000;
+  --shadow-opacity: 0.1;
+  --shadow-blur: 10px;
+  --shadow-spread: 0px;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 2px;
+  --letter-spacing: 0px;
+
+  /* status (kept low-key so they don't fight the blue signature) */
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #ef4444;
+  --faint: #94a3b8;
+
+  /* utility-class support */
+  --radius-card: 0.75rem;
+  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -14px rgba(15, 23, 42, 0.12);
+  --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.06),
+    0 24px 48px -20px rgba(25, 67, 145, 0.2);
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: #1e293b;
+  --card-foreground: #f8fafc;
+  --popover: #0f172a;
+  --popover-foreground: #f8fafc;
+
+  --primary: #194391;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #dce6f9;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #dce6f9;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #f8fafc;
+
+  --border: #334155;
+  --input: #334155;
+  --ring: #194391;
+
+  --chart-1: #194391;
+  --chart-2: #3b82f6;
+  --chart-3: #60a5fa;
+  --chart-4: #93c5fd;
+  --chart-5: #bfdbfe;
+
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #194391;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #334155;
+  --sidebar-accent-foreground: #dce6f9;
+  --sidebar-border: #334155;
+  --sidebar-ring: #194391;
+
+  --shadow-color: #000000;
+  --shadow-opacity: 0.5;
+  --shadow-blur: 15px;
+  --shadow-spread: 0px;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 4px;
+  --letter-spacing: 0px;
+
+  --success: #34d399;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --faint: #64748b;
+
+  --radius-card: 0.75rem;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -14px rgba(0, 0, 0, 0.55);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4),
+    0 24px 48px -20px rgba(65, 105, 225, 0.35);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* fonts (variables set on <html> by next/font) */
+  --font-display: var(--font-display), "Fraunces", "Georgia", serif;
+  --font-sans: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Georgia", serif;
+
+  /* shadcn color tokens → Tailwind utilities */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-faint: var(--faint);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ── legacy compatibility aliases ──
+     Existing pages use utilities like text-indigo / bg-paper / border-line.
+     Keep them compiling, retargeted to the blue system. Retire as pages
+     migrate onto the shadcn tokens. */
+  --color-paper: var(--background);
+  --color-paper-raised: var(--card);
+  --color-ink: var(--foreground);
+  --color-ink-soft: var(--muted-foreground);
+  --color-ink-faint: var(--faint);
+  --color-line: var(--border);
+  --color-indigo: var(--primary);
+  --color-indigo-soft: var(--chart-2);
+  --color-violet: var(--chart-2);
+  --color-sky: var(--chart-3);
+  --color-mint: var(--success);
+  --color-amber: var(--warning);
+  --color-rose: var(--destructive);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  *:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
 }
 
 html {
@@ -44,14 +215,22 @@ html {
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv01";
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Atmospheric mesh — soft indigo/violet light bleeding from the corners */
+/* Premium display type — Fraunces, tight and optical */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
+}
+
+/* Atmospheric mesh — soft blue light bleeding from the corners (marketing only) */
 .mesh {
   position: relative;
   isolation: isolate;
@@ -64,43 +243,43 @@ body {
   background:
     radial-gradient(60% 55% at 85% 0%, rgba(65, 105, 225, 0.16), transparent 70%),
     radial-gradient(50% 50% at 5% 15%, rgba(124, 163, 245, 0.12), transparent 70%),
-    radial-gradient(45% 40% at 60% 100%, rgba(25, 67, 145, 0.1), transparent 70%);
+    radial-gradient(45% 40% at 60% 100%, rgba(25, 67, 145, 0.14), transparent 70%);
   pointer-events: none;
 }
 
-/* Fine grain overlay for paper texture */
+/* Fine grain overlay — subtle tooth to avoid flat banding */
 .grain::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* Cards */
 .card {
-  background: var(--color-paper-raised);
-  border: 1px solid var(--color-line);
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-soft);
 }
 .glass {
-  background: color-mix(in srgb, var(--color-paper-raised) 72%, transparent);
+  background: color-mix(in srgb, var(--card) 78%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, var(--shadow-soft);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  box-shadow: var(--shadow-soft);
 }
 
-/* Gradient ink for emphasis words */
+/* Gradient ink for emphasis words — deep-blue → royal sweep */
 .grad-ink {
   background: linear-gradient(
     100deg,
-    var(--color-indigo),
-    var(--color-violet) 55%,
-    var(--color-sky)
+    var(--primary),
+    var(--chart-2) 55%,
+    var(--chart-3)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -121,23 +300,23 @@ body {
   white-space: nowrap;
 }
 .btn-primary {
-  color: white;
-  background: linear-gradient(120deg, var(--color-indigo), var(--color-violet));
+  color: var(--primary-foreground);
+  background: linear-gradient(120deg, var(--primary), var(--chart-2));
   box-shadow: var(--shadow-lift);
 }
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 10px rgba(15, 23, 42, 0.06),
-    0 30px 60px -22px rgba(25, 67, 145, 0.4);
+  box-shadow: 0 6px 10px rgba(15, 23, 42, 0.14),
+    0 30px 60px -22px rgba(25, 67, 145, 0.5);
 }
 .btn-ghost {
-  color: var(--color-ink);
+  color: var(--foreground);
   background: transparent;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--border);
 }
 .btn-ghost:hover {
-  background: var(--color-paper-raised);
-  border-color: color-mix(in srgb, var(--color-indigo) 30%, var(--color-line));
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
 }
 
 /* Chips / pills */
@@ -150,9 +329,9 @@ body {
   letter-spacing: 0.02em;
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  border: 1px solid var(--color-line);
-  background: var(--color-paper-raised);
-  color: var(--color-ink-soft);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
 }
 
 .eyebrow {
@@ -160,7 +339,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-indigo);
+  color: var(--primary);
 }
 
 /* Entrance animation — staggered reveal */
@@ -205,21 +384,26 @@ body {
 /* Number ticker mono */
 .tabular { font-variant-numeric: tabular-nums; }
 
-/* Focus ring */
-*:focus-visible {
-  outline: 2px solid var(--color-indigo);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
 ::selection {
-  background: color-mix(in srgb, var(--color-indigo) 22%, transparent);
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-line);
+  background: var(--border);
   border-radius: 999px;
-  border: 3px solid var(--color-paper);
+  border: 3px solid var(--background);
+}
+
+/* Respect reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

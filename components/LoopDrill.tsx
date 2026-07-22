@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { LOOP_DRILL, type LoopItem } from "@/lib/drills";
+import { Icon } from "@/components/Icon";
 
 type Phase = "intro" | "playing" | "done";
 
@@ -100,8 +101,8 @@ export function LoopDrill({
         <div className="overflow-y-auto px-6 py-6">
           {phase === "intro" && (
             <div className="text-center">
-              <div className="text-4xl">🔁</div>
-              <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight">Does each loop stop, or run forever?</h2>
+              <div className="mx-auto w-14 h-14 rounded-2xl grid place-items-center bg-primary/10 text-primary"><Icon name="repeat" size={28} weight="duotone" /></div>
+              <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight">Does each loop stop, or run forever?</h2>
               <p className="mt-2 text-ink-soft leading-relaxed">
                 Six loops. For each one, <span className="font-semibold text-ink">commit your answer before you see the result</span> — that&apos;s
                 what makes it stick. No changing your mind after the reveal.
@@ -131,7 +132,7 @@ export function LoopDrill({
                       disabled={revealed}
                       className={`rounded-xl border-2 py-4 font-semibold capitalize transition ${cls}`}
                     >
-                      {choice === "stops" ? "Stops ✋" : "Runs forever ♾️"}
+                      {choice === "stops" ? "Stops" : "Runs forever"}
                     </button>
                   );
                 })}
@@ -154,7 +155,7 @@ export function LoopDrill({
 
           {phase === "done" && result && (
             <div className="text-center">
-              <div className="text-4xl">{correctCount >= 5 ? "🎉" : "💪"}</div>
+              <div className="mx-auto w-14 h-14 rounded-2xl grid place-items-center bg-primary/10 text-primary"><Icon name={correctCount >= 5 ? "trophy" : "bolt"} size={28} weight="duotone" /></div>
               <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight">
                 {correctCount}/{items.length} right
               </h2>

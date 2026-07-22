@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LoopDrill } from "@/components/LoopDrill";
+import { Icon } from "@/components/Icon";
 
 // The single engine-chosen "do this next" — the student's whole home reduces to
 // one action instead of a menu. On completion it refreshes the server component
@@ -25,7 +26,9 @@ export function NextAction({
   return (
     <div className="card mt-8 p-6 border-l-4 border-l-indigo rise" style={{ animationDelay: "80ms" }}>
       <div className="flex flex-wrap items-start gap-4">
-        <div className="text-3xl">{done ? "✅" : "🎯"}</div>
+        <span className={`w-12 h-12 rounded-2xl grid place-items-center shrink-0 ${done ? "bg-success/10 text-success" : "bg-primary/10 text-primary"}`}>
+          <Icon name={done ? "quiz" : "target"} size={24} weight="duotone" />
+        </span>
         <div className="flex-1 min-w-[240px]">
           <div className="flex items-center gap-2">
             <span className="chip bg-indigo/10 text-indigo border-indigo/20 uppercase">Your next action</span>

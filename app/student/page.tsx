@@ -3,6 +3,7 @@ import { AppShell } from "@/components/AppShell";
 import { BarRow, Ring } from "@/components/charts";
 import { StudyPlanSection } from "@/components/StudyPlan";
 import { NextAction } from "@/components/NextAction";
+import { Icon, type IconName } from "@/components/Icon";
 import { DEMO_STUDY_PLAN } from "@/lib/study-plan";
 import { DEMO_LESSONS, DEMO_PROFILE } from "@/lib/demo-data";
 import { getMastery, getScheduledReviews } from "@/lib/store";
@@ -14,13 +15,23 @@ export const dynamic = "force-dynamic";
 
 const STUDENT_ID = "s-daniel";
 
+// Curated, harmonized subject palette — jewel tones that sit calmly on the
+// slate canvas (not the default rainbow). Muted rose for below-target.
 const SUBJECT_COLORS: Record<string, string> = {
-  Math: "#4636f5",
-  Physics: "#2b8fff",
-  Biology: "#12b981",
-  Programming: "#f5a623",
-  Language: "#8b3ff0",
+  Math: "#4169e1",
+  Physics: "#3aa8a0",
+  Biology: "#4a9d6b",
+  Programming: "#c98a3c",
+  Language: "#8b6fc9",
 };
+const WEAK = "#d9646b";
+
+const ACHIEVEMENTS: { icon: IconName; label: string }[] = [
+  { icon: "streak", label: "12-day streak" },
+  { icon: "brain", label: "Profile done" },
+  { icon: "growth", label: "+15 in Math" },
+  { icon: "trophy", label: "Top 10%" },
+];
 
 export default function StudentDashboard() {
   const mastery = getMastery(STUDENT_ID);
@@ -55,7 +66,7 @@ export default function StudentDashboard() {
         <div className="lg:col-span-2 card p-6 rise" style={{ animationDelay: "140ms" }}>
           <div className="flex items-center justify-between">
             <h2 className="font-display text-xl font-semibold">Today&apos;s lessons</h2>
-            <span className="chip">🔥 12-day streak</span>
+            <span className="chip"><Icon name="streak" size={14} weight="fill" className="text-primary" /> 12-day streak</span>
           </div>
           <div className="mt-4 divide-y divide-line">
             {DEMO_LESSONS.map((l) => (
@@ -101,7 +112,7 @@ export default function StudentDashboard() {
                 key={m.concept}
                 label={m.concept}
                 value={m.mastery}
-                color={m.mastery < 50 ? "#f2506e" : SUBJECT_COLORS[m.subject] ?? "#4636f5"}
+                color={m.mastery < 50 ? WEAK : SUBJECT_COLORS[m.subject] ?? "#4169e1"}
               />
             ))}
           </div>
@@ -124,15 +135,12 @@ export default function StudentDashboard() {
           <div className="card p-6 rise" style={{ animationDelay: "380ms" }}>
             <h2 className="font-display text-xl font-semibold">Achievements</h2>
             <div className="mt-3 grid grid-cols-4 gap-3 text-center">
-              {[
-                ["🔥", "12-day streak"],
-                ["🧠", "Profile done"],
-                ["📈", "+15 in Math"],
-                ["🌙", "Night owl"],
-              ].map(([e, l]) => (
-                <div key={l} className="rounded-xl border border-line p-3">
-                  <div className="text-2xl">{e}</div>
-                  <div className="text-[10px] text-ink-faint mt-1 leading-tight">{l}</div>
+              {ACHIEVEMENTS.map((a) => (
+                <div key={a.label} className="rounded-xl border border-line p-3 flex flex-col items-center gap-1.5">
+                  <span className="w-9 h-9 rounded-xl grid place-items-center bg-primary/10 text-primary">
+                    <Icon name={a.icon} size={19} weight="duotone" />
+                  </span>
+                  <div className="text-[10px] text-ink-faint leading-tight">{a.label}</div>
                 </div>
               ))}
             </div>

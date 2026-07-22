@@ -3,31 +3,32 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { StudyPlan } from "@/lib/study-plan";
+import { Icon, type IconName } from "@/components/Icon";
 
 const SUBJECT_COLORS: Record<string, string> = {
-  Math: "#4636f5",
-  Physics: "#2b8fff",
-  Biology: "#12b981",
-  Programming: "#f5a623",
-  Language: "#8b3ff0",
+  Math: "#4169e1",
+  Physics: "#3aa8a0",
+  Biology: "#4a9d6b",
+  Programming: "#c98a3c",
+  Language: "#8b6fc9",
 };
 
-const TECHNIQUE_ICON: Record<string, string> = {
-  "retrieval practice": "🔁",
-  "spaced repetition": "📆",
-  interleaving: "🔀",
-  "self-explanation": "💭",
-  "self-testing": "✍️",
-  "worked-example study": "🧩",
-  "dual coding": "🎨",
-  "feynman technique": "🗣️",
-  elaboration: "🔗",
+const TECHNIQUE_ICON: Record<string, IconName> = {
+  "retrieval practice": "repeat",
+  "spaced repetition": "clock",
+  interleaving: "path",
+  "self-explanation": "tutor",
+  "self-testing": "quiz",
+  "worked-example study": "file",
+  "dual coding": "spark",
+  "feynman technique": "tutor",
+  elaboration: "path",
 };
 
-function iconFor(technique: string) {
+function iconFor(technique: string): IconName {
   const key = technique.toLowerCase();
   for (const t in TECHNIQUE_ICON) if (key.includes(t)) return TECHNIQUE_ICON[t];
-  return "📌";
+  return "target";
 }
 
 export function StudyPlanSection({ plan }: { plan: StudyPlan }) {
@@ -55,8 +56,8 @@ export function StudyPlanSection({ plan }: { plan: StudyPlan }) {
           onClick={() => setOpen(true)}
           className="card mesh w-full text-left p-6 hover:shadow-lift transition-shadow group rise flex flex-wrap items-center gap-4"
         >
-          <div className="w-12 h-12 rounded-2xl grid place-items-center text-2xl bg-indigo/10 shrink-0 pulse-ring">
-            🧠
+          <div className="w-12 h-12 rounded-2xl grid place-items-center bg-primary/10 text-primary shrink-0 pulse-ring">
+            <Icon name="brain" size={24} weight="duotone" />
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
@@ -112,7 +113,7 @@ function StudyPlanModal({ plan, onClose }: { plan: StudyPlan; onClose: () => voi
         {/* Sticky header */}
         <div className="glass border-b border-line px-6 py-4 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-xl">🧠</span>
+            <span className="text-primary"><Icon name="brain" size={22} weight="duotone" /></span>
             <div className="min-w-0">
               <div className="eyebrow">Your study plan</div>
               <div className="font-display font-semibold truncate">Personalized to your Brain Profile</div>
@@ -180,7 +181,7 @@ function PlanBody({ plan }: { plan: StudyPlan }) {
               <div className="mt-4 space-y-3">
                 {r.actions.map((a, ai) => (
                   <div key={ai} className="flex items-start gap-3 rounded-xl border border-line p-4 hover:border-ink-faint/40 transition-colors">
-                    <div className="text-xl shrink-0 mt-0.5">{iconFor(a.technique)}</div>
+                    <div className="shrink-0 mt-0.5 text-primary"><Icon name={iconFor(a.technique)} size={20} weight="duotone" /></div>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium leading-relaxed">{a.text}</p>
                       <p className="text-xs text-ink-soft mt-1.5 leading-relaxed">
@@ -203,7 +204,7 @@ function PlanBody({ plan }: { plan: StudyPlan }) {
       {plan.weeklyRhythm.length > 0 && (
         <div className="mt-4 rounded-2xl border border-line p-5 sm:p-6">
           <div className="flex items-center gap-2">
-            <span className="text-xl">📆</span>
+            <span className="text-primary"><Icon name="clock" size={22} weight="duotone" /></span>
             <h3 className="font-display text-xl font-semibold">Your week, spaced out</h3>
           </div>
           <p className="text-sm text-ink-soft mt-1">

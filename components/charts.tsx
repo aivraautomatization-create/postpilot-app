@@ -1,5 +1,13 @@
 // Dependency-free SVG charts, styled for the Open Book "intelligent editorial"
-// system. Distinctive by design — not stock Recharts defaults.
+// system. Distinctive by design — not stock Recharts defaults. Colors are driven
+// by design tokens (SVG presentation attributes can't resolve var(), so we set
+// them via `style`).
+
+const ACCENT = "var(--primary)"; // amber
+const GRID = "var(--border)";
+const LABEL = "var(--muted-foreground)";
+const FAINT = "var(--faint)";
+const SURFACE = "var(--background)";
 
 export function RadarChart({
   data,
@@ -24,8 +32,8 @@ export function RadarChart({
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
       <defs>
         <linearGradient id="radar-fill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4636f5" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#8b3ff0" stopOpacity="0.28" />
+          <stop offset="0" style={{ stopColor: ACCENT, stopOpacity: 0.3 }} />
+          <stop offset="1" style={{ stopColor: ACCENT, stopOpacity: 0.1 }} />
         </linearGradient>
       </defs>
       {rings.map((ring) => (
@@ -35,18 +43,18 @@ export function RadarChart({
             .map((_, i) => point(i, ring).join(","))
             .join(" ")}
           fill="none"
-          stroke="#e8e5de"
+          style={{ stroke: GRID }}
           strokeWidth="1"
         />
       ))}
       {data.map((_, i) => {
         const [x, y] = point(i, 100);
-        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="#e8e5de" strokeWidth="1" />;
+        return <line key={i} x1={cx} y1={cy} x2={x} y2={y} style={{ stroke: GRID }} strokeWidth="1" />;
       })}
-      <polygon points={poly} fill="url(#radar-fill)" stroke="#4636f5" strokeWidth="2" />
+      <polygon points={poly} fill="url(#radar-fill)" style={{ stroke: ACCENT }} strokeWidth="2" />
       {data.map((d, i) => {
         const [x, y] = point(i, d.value);
-        return <circle key={i} cx={x} cy={y} r="3.2" fill="#4636f5" />;
+        return <circle key={i} cx={x} cy={y} r="3.2" style={{ fill: ACCENT }} />;
       })}
       {data.map((d, i) => {
         const [x, y] = point(i, 118);
@@ -57,7 +65,7 @@ export function RadarChart({
             y={y}
             fontSize="9.5"
             fontWeight="600"
-            fill="#56545f"
+            style={{ fill: LABEL }}
             textAnchor={Math.abs(x - cx) < 8 ? "middle" : x > cx ? "start" : "end"}
             dominantBaseline="middle"
           >
@@ -89,19 +97,19 @@ export function LineChart({
     <svg width="100%" viewBox={`0 0 ${w} ${height}`} preserveAspectRatio="none" className="overflow-visible">
       <defs>
         <linearGradient id="line-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4636f5" stopOpacity="0.18" />
-          <stop offset="1" stopColor="#4636f5" stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: ACCENT, stopOpacity: 0.18 }} />
+          <stop offset="1" style={{ stopColor: ACCENT, stopOpacity: 0 }} />
         </linearGradient>
       </defs>
       {[40, 60, 80, 100].map((g) => (
-        <line key={g} x1={pad} y1={y(g)} x2={w - pad} y2={y(g)} stroke="#e8e5de" strokeWidth="1" />
+        <line key={g} x1={pad} y1={y(g)} x2={w - pad} y2={y(g)} style={{ stroke: GRID }} strokeWidth="1" />
       ))}
       <path d={area} fill="url(#line-area)" />
-      <path d={path} fill="none" stroke="#4636f5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={path} fill="none" style={{ stroke: ACCENT }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       {data.map((d, i) => (
         <g key={i}>
-          <circle cx={x(i)} cy={y(d.score)} r="3.5" fill="#faf9f6" stroke="#4636f5" strokeWidth="2" />
-          <text x={x(i)} y={height - 8} fontSize="10" fill="#8b8892" textAnchor="middle">
+          <circle cx={x(i)} cy={y(d.score)} r="3.5" style={{ fill: SURFACE, stroke: ACCENT }} strokeWidth="2" />
+          <text x={x(i)} y={height - 8} fontSize="10" style={{ fill: FAINT }} textAnchor="middle">
             {d.week}
           </text>
         </g>
@@ -114,7 +122,7 @@ export function BarRow({
   label,
   value,
   max = 100,
-  color = "#4636f5",
+  color = ACCENT,
   suffix = "%",
 }: {
   label: string;
@@ -130,7 +138,7 @@ export function BarRow({
       <div className="flex-1 h-2.5 rounded-full bg-line overflow-hidden">
         <div
           className="h-full rounded-full"
-          style={{ width: `${pct}%`, background: `linear-gradient(90deg, ${color}, ${color}cc)` }}
+          style={{ width: `${pct}%`, background: color }}
         />
       </div>
       <div className="w-12 shrink-0 text-right text-sm font-semibold tabular">
@@ -145,7 +153,7 @@ export function Ring({
   value,
   size = 120,
   label,
-  color = "#4636f5",
+  color = ACCENT,
 }: {
   value: number;
   size?: number;
@@ -159,13 +167,13 @@ export function Ring({
   return (
     <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e8e5de" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" style={{ stroke: GRID }} strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={color}
+          style={{ stroke: color }}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}
