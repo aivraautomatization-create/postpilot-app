@@ -183,6 +183,25 @@ body {
 }
 .floaty { animation: floaty 6s ease-in-out infinite; }
 
+/* Modal — backdrop fade + panel pop */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.fade-in { animation: fade-in 0.24s ease both; }
+.pop-in { animation: pop-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(70, 54, 245, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(70, 54, 245, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(70, 54, 245, 0); }
+}
+.pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+
 /* Number ticker mono */
 .tabular { font-variant-numeric: tabular-nums; }
 

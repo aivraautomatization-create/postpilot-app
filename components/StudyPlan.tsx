@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { StudyPlan } from "@/lib/study-plan";
 
 const SUBJECT_COLORS: Record<string, string> = {
@@ -27,34 +31,129 @@ function iconFor(technique: string) {
 }
 
 export function StudyPlanSection({ plan }: { plan: StudyPlan }) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
   if (!plan.recommendations.length) return null;
 
   return (
-    <section className="mt-6">
-      {/* Header banner */}
-      <div className="card overflow-hidden mesh rise">
-        <div className="p-6 sm:p-7">
-          <div className="flex items-center gap-2">
-            <span className="eyebrow">Your study plan</span>
-            <span className="chip border-indigo/20 bg-indigo/5 text-indigo">Personalized to your Brain Profile</span>
+    <>
+      {/* Trigger — compact call-out on the dashboard */}
+      <section className="mt-6">
+        <button
+          onClick={() => setOpen(true)}
+          className="card mesh w-full text-left p-6 hover:shadow-lift transition-shadow group rise flex flex-wrap items-center gap-4"
+        >
+          <div className="w-12 h-12 rounded-2xl grid place-items-center text-2xl bg-indigo/10 shrink-0 pulse-ring">
+            🧠
           </div>
-          <h2 className="mt-3 font-display text-2xl sm:text-3xl font-semibold tracking-tight">
-            {plan.greeting}
-          </h2>
-          <p className="mt-2 text-ink-soft max-w-2xl leading-relaxed">{plan.intro}</p>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <span className="eyebrow">Your study plan</span>
+              <span className="chip border-indigo/20 bg-indigo/5 text-indigo text-[0.66rem] py-0.5">
+                {plan.recommendations.length} recommendations
+              </span>
+            </div>
+            <h2 className="mt-1.5 font-display text-xl sm:text-2xl font-semibold tracking-tight">
+              Hey Daniel — we found some things that&apos;ll help you.
+            </h2>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {plan.recommendations.map((r) => (
+                <span
+                  key={r.concept}
+                  className="chip text-[0.66rem] py-0.5"
+                  style={{
+                    color: SUBJECT_COLORS[r.subject] ?? "#4636f5",
+                    borderColor: `${SUBJECT_COLORS[r.subject] ?? "#4636f5"}33`,
+                  }}
+                >
+                  {r.concept}
+                </span>
+              ))}
+            </div>
+          </div>
+          <span className="btn btn-primary text-sm shrink-0 pointer-events-none">
+            View recommendations →
+          </span>
+        </button>
+      </section>
+
+      {open && <StudyPlanModal plan={plan} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+function StudyPlanModal({ plan, onClose }: { plan: StudyPlan; onClose: () => void }) {
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center p-0 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Your personalized study plan"
+    >
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-ink/45 backdrop-blur-sm fade-in" onClick={onClose} />
+
+      {/* Panel */}
+      <div className="relative z-10 w-full sm:max-w-3xl max-h-screen sm:max-h-[88vh] flex flex-col bg-paper sm:rounded-3xl shadow-lift pop-in overflow-hidden">
+        {/* Sticky header */}
+        <div className="glass border-b border-line px-6 py-4 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-xl">🧠</span>
+            <div className="min-w-0">
+              <div className="eyebrow">Your study plan</div>
+              <div className="font-display font-semibold truncate">Personalized to your Brain Profile</div>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="w-9 h-9 rounded-full grid place-items-center text-ink-soft hover:bg-line hover:text-ink transition shrink-0"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
         </div>
+
+        {/* Scrollable body */}
+        <div className="overflow-y-auto px-6 py-6">
+          <PlanBody plan={plan} />
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+function PlanBody({ plan }: { plan: StudyPlan }) {
+  return (
+    <>
+      {/* Greeting */}
+      <div className="mesh rounded-2xl border border-line p-5 sm:p-6">
+        <h2 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">{plan.greeting}</h2>
+        <p className="mt-2 text-ink-soft leading-relaxed">{plan.intro}</p>
       </div>
 
       {/* Recommendation cards */}
       <div className="mt-4 grid gap-4">
-        {plan.recommendations.map((r, ri) => {
+        {plan.recommendations.map((r) => {
           const color = SUBJECT_COLORS[r.subject] ?? "#4636f5";
           return (
-            <div
-              key={r.concept}
-              className="card p-6 rise"
-              style={{ animationDelay: `${80 + ri * 70}ms` }}
-            >
+            <div key={r.concept} className="rounded-2xl border border-line p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: color }} />
@@ -63,7 +162,6 @@ export function StudyPlanSection({ plan }: { plan: StudyPlan }) {
                     <div className="text-xs text-ink-faint">{r.subject}</div>
                   </div>
                 </div>
-                {/* score → target */}
                 <div className="flex items-center gap-2 text-sm">
                   <span className="font-semibold tabular text-rose">{r.currentScore}%</span>
                   <span className="text-ink-faint">→</span>
@@ -72,18 +170,13 @@ export function StudyPlanSection({ plan }: { plan: StudyPlan }) {
                 </div>
               </div>
 
-              {/* progress track */}
               <div className="mt-3 h-2 rounded-full bg-line overflow-hidden relative">
                 <div className="h-full rounded-full" style={{ width: `${r.currentScore}%`, background: color }} />
-                <div
-                  className="absolute top-0 h-full border-r-2 border-dashed border-mint"
-                  style={{ left: `${r.targetScore}%` }}
-                />
+                <div className="absolute top-0 h-full border-r-2 border-dashed border-mint" style={{ left: `${r.targetScore}%` }} />
               </div>
 
               <p className="mt-4 text-sm text-ink-soft leading-relaxed">{r.diagnosis}</p>
 
-              {/* actions */}
               <div className="mt-4 space-y-3">
                 {r.actions.map((a, ai) => (
                   <div key={ai} className="flex items-start gap-3 rounded-xl border border-line p-4 hover:border-ink-faint/40 transition-colors">
@@ -108,7 +201,7 @@ export function StudyPlanSection({ plan }: { plan: StudyPlan }) {
 
       {/* Weekly rhythm */}
       {plan.weeklyRhythm.length > 0 && (
-        <div className="card mt-4 p-6 rise" style={{ animationDelay: "320ms" }}>
+        <div className="mt-4 rounded-2xl border border-line p-5 sm:p-6">
           <div className="flex items-center gap-2">
             <span className="text-xl">📆</span>
             <h3 className="font-display text-xl font-semibold">Your week, spaced out</h3>
@@ -129,6 +222,6 @@ export function StudyPlanSection({ plan }: { plan: StudyPlan }) {
           </div>
         </div>
       )}
-    </section>
+    </>
   );
 }
