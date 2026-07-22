@@ -197,8 +197,8 @@ export default function TeacherDashboard() {
                       : <span className="chip border-mint/30 text-mint bg-mint/5">on track</span>}
                   </td>
                   <td className="py-3 text-right">
-                    <Link href="/student/profile" className="text-indigo text-xs font-semibold hover:underline">
-                      View profile →
+                    <Link href={`/teacher/student/${s.id}`} className="text-indigo text-xs font-semibold hover:underline">
+                      View &amp; coach →
                     </Link>
                   </td>
                 </tr>

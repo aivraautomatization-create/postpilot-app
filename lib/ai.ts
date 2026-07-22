@@ -6,6 +6,7 @@ import {
   OpenAnswerGrade,
   Recommendation,
   StudyPlan,
+  TeacherCoaching,
 } from "./schemas";
 import { hasOpenAI } from "./env";
 
@@ -125,6 +126,29 @@ export async function generateStudyPlan(
       weakAreas
         .map((w) => `- ${w.subject} · ${w.concept}: ${w.score}% (target ${w.target}%)`)
         .join("\n")
+  );
+}
+
+export async function generateTeacherCoaching(
+  studentName: string,
+  profileDirective: string,
+  weakAreas: { subject: string; concept: string; score: number }[],
+  stats: { average: number; trend: string; atRisk: boolean }
+) {
+  const system =
+    "You are an instructional coach advising a teacher on ONE specific student. Return JSON " +
+    "{headline, summary, strengths[], risks[], strategies[4-10], oneOnOne[], earlyWarning[]}. " +
+    "Each strategy: {category (one of reach|instruction|assessment|grouping|conversation|watch), title, " +
+    "detail (the exact move the TEACHER makes in class), rationale (the profile signal it's based on)}. " +
+    "Be specific and evidence-based; tie every suggestion to a signal in the student's profile. Address the teacher, not the student.";
+  return structured(
+    TeacherCoaching,
+    "teacher_coaching",
+    system,
+    `Student: ${studentName}\nProfile: ${profileDirective}\n` +
+      `Class average ${stats.average}, trend ${stats.trend}, at-risk: ${stats.atRisk}\n` +
+      `Weak areas:\n` +
+      weakAreas.map((w) => `- ${w.subject} · ${w.concept}: ${w.score}%`).join("\n")
   );
 }
 

@@ -65,6 +65,23 @@ export const StudyPlan = z.object({
   weeklyRhythm: z.array(z.string()),
 });
 
+export const CoachStrategy = z.object({
+  category: z.enum(["reach", "instruction", "assessment", "grouping", "conversation", "watch"]),
+  title: z.string(),
+  detail: z.string(),
+  rationale: z.string(),
+});
+
+export const TeacherCoaching = z.object({
+  headline: z.string(),
+  summary: z.string(),
+  strengths: z.array(z.string()),
+  risks: z.array(z.string()),
+  strategies: z.array(CoachStrategy).min(4).max(10),
+  oneOnOne: z.array(z.string()),
+  earlyWarning: z.array(z.string()),
+});
+
 export type LessonPackageT = z.infer<typeof LessonPackage>;
 export type QuizT = z.infer<typeof Quiz>;
 export type QuizQuestionT = z.infer<typeof QuizQuestion>;
