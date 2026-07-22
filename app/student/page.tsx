@@ -2,13 +2,17 @@ import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { BarRow, Ring } from "@/components/charts";
 import { StudyPlanSection } from "@/components/StudyPlan";
+import { NextAction } from "@/components/NextAction";
 import { DEMO_STUDY_PLAN } from "@/lib/study-plan";
-import {
-  DEMO_LESSONS,
-  DEMO_MASTERY,
-  DEMO_PROFILE,
-  DEMO_RECOMMENDATION,
-} from "@/lib/demo-data";
+import { DEMO_LESSONS, DEMO_PROFILE } from "@/lib/demo-data";
+import { getMastery, getScheduledReviews } from "@/lib/store";
+
+// Read from the shared store per request so the Knowledge map reflects any
+// drill the student just completed (the store is in-memory, updated by the
+// drill action route).
+export const dynamic = "force-dynamic";
+
+const STUDENT_ID = "s-daniel";
 
 const SUBJECT_COLORS: Record<string, string> = {
   Math: "#4636f5",
@@ -19,10 +23,13 @@ const SUBJECT_COLORS: Record<string, string> = {
 };
 
 export default function StudentDashboard() {
-  const weak = DEMO_MASTERY.filter((m) => m.mastery < 50);
+  const mastery = getMastery(STUDENT_ID);
+  const weak = mastery.filter((m) => m.mastery < 50);
   const overall = Math.round(
-    DEMO_MASTERY.reduce((a, m) => a + m.mastery, 0) / DEMO_MASTERY.length
+    mastery.reduce((a, m) => a + m.mastery, 0) / mastery.length
   );
+  const loopsMastery = mastery.find((m) => m.concept === "Loops")?.mastery ?? 40;
+  const reviewQueued = getScheduledReviews(STUDENT_ID).some((r) => r.concept === "Loops");
 
   return (
     <AppShell
@@ -37,22 +44,8 @@ export default function StudentDashboard() {
         </h1>
       </div>
 
-      {/* Recommendation — the adaptive engine speaking */}
-      <div className="card mt-8 p-6 border-l-4 border-l-amber rise" style={{ animationDelay: "80ms" }}>
-        <div className="flex flex-wrap items-start gap-4">
-          <div className="text-3xl">🎯</div>
-          <div className="flex-1 min-w-[240px]">
-            <div className="flex items-center gap-2">
-              <span className="chip bg-amber/10 text-amber border-amber/20 uppercase">Review</span>
-              <span className="font-display text-lg font-semibold">{DEMO_RECOMMENDATION.lessonTitle}</span>
-            </div>
-            <p className="mt-2 text-sm text-ink-soft leading-relaxed max-w-2xl">
-              {DEMO_RECOMMENDATION.reason}
-            </p>
-          </div>
-          <Link href="/lesson/l-loops" className="btn btn-primary text-sm">Reopen Loops →</Link>
-        </div>
-      </div>
+      {/* The single engine-chosen next action — playable, closes the loop */}
+      <NextAction studentId={STUDENT_ID} loopsMastery={loopsMastery} reviewQueued={reviewQueued} />
 
       {/* Personalized study plan — exact actions for weak areas */}
       <StudyPlanSection plan={DEMO_STUDY_PLAN} />
@@ -91,7 +84,7 @@ export default function StudentDashboard() {
             <div className="text-xs text-ink-faint uppercase tracking-wider">Confidence calibration</div>
             <div className="font-display text-2xl font-semibold text-amber tabular">+{DEMO_PROFILE.calibrationBias}</div>
             <div className="text-xs text-ink-soft mt-1">
-              You rate yourself {DEMO_PROFILE.calibrationBias} points higher than you score — GradeAI adds a self-test before you advance.
+              You rate yourself {DEMO_PROFILE.calibrationBias} points higher than you score — Open Book adds a self-test before you advance.
             </div>
           </div>
           <Link href="/student/profile" className="btn btn-ghost w-full text-sm">Open Brain Profile</Link>
@@ -103,7 +96,7 @@ export default function StudentDashboard() {
         <div className="card p-6 rise" style={{ animationDelay: "260ms" }}>
           <h2 className="font-display text-xl font-semibold">Knowledge map</h2>
           <div className="mt-4 space-y-3">
-            {DEMO_MASTERY.map((m) => (
+            {mastery.map((m) => (
               <BarRow
                 key={m.concept}
                 label={m.concept}

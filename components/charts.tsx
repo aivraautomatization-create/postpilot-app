@@ -1,4 +1,4 @@
-// Dependency-free SVG charts, styled for the GradeAI "intelligent editorial"
+// Dependency-free SVG charts, styled for the Open Book "intelligent editorial"
 // system. Distinctive by design — not stock Recharts defaults.
 
 export function RadarChart({

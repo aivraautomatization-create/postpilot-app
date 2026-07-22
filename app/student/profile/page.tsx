@@ -40,7 +40,7 @@ export default function ProfilePage() {
           How you learn, measured.
         </h1>
         <p className="mt-2 text-ink-soft max-w-2xl">
-          Not a grade and not an IQ score — a snapshot of learning signals GradeAI uses
+          Not a grade and not an IQ score — a snapshot of learning signals Open Book uses
           to shape your lessons. Every number below comes from something the assessment
           actually measured.
         </p>
@@ -80,7 +80,7 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      {/* What GradeAI changed */}
+      {/* What Open Book changed */}
       <div className="card mt-5 p-6 rise" style={{ animationDelay: "220ms" }}>
         <h2 className="font-display text-xl font-semibold">What your profile changes</h2>
         <div className="mt-4 grid md:grid-cols-3 gap-4">

@@ -19,9 +19,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GradeAI — The AI learning operating system for schools",
+  title: "Open Book — The AI learning operating system for schools",
   description:
-    "Every student learns differently. GradeAI measures how each one thinks, then adapts every lesson, quiz, and explanation to them.",
+    "Every student learns differently. Open Book measures how each one thinks, then adapts every lesson, quiz, and explanation to them.",
 };
 
 export default function RootLayout({

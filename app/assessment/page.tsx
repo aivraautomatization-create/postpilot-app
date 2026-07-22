@@ -171,7 +171,7 @@ export default function AssessmentPage() {
           </h1>
           <p className="mt-3 text-ink-soft leading-relaxed max-w-lg mx-auto">
             Eleven short modules measure how you focus, remember, reason, and judge —
-            so GradeAI can shape every lesson to you. It&apos;s not a grade, it&apos;s a map.
+            so Open Book can shape every lesson to you. It&apos;s not a grade, it&apos;s a map.
           </p>
           <div className="mt-6 grid sm:grid-cols-3 gap-3 text-left">
             {[
@@ -239,7 +239,7 @@ export default function AssessmentPage() {
 
           {result?.directive && (
             <div className="card mt-5 p-6 border-l-4 border-l-indigo rise" style={{ animationDelay: "120ms" }}>
-              <div className="text-xs font-semibold text-indigo uppercase tracking-wider">What GradeAI will do with this</div>
+              <div className="text-xs font-semibold text-indigo uppercase tracking-wider">What Open Book will do with this</div>
               <p className="mt-2 text-sm text-ink-soft leading-relaxed">{result.directive}</p>
             </div>
           )}

@@ -3,9 +3,9 @@ export function Logo({ size = 28 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden>
       <defs>
         <linearGradient id="ga-mark" x1="0" y1="0" x2="32" y2="32">
-          <stop offset="0" stopColor="#4636f5" />
-          <stop offset="0.55" stopColor="#8b3ff0" />
-          <stop offset="1" stopColor="#2b8fff" />
+          <stop offset="0" stopColor="#194391" />
+          <stop offset="0.55" stopColor="#4169e1" />
+          <stop offset="1" stopColor="#7ca3f5" />
         </linearGradient>
       </defs>
       <rect x="1" y="1" width="30" height="30" rx="9" fill="url(#ga-mark)" />
@@ -31,7 +31,7 @@ export function Wordmark({ size = 28 }: { size?: number }) {
         className="font-display font-semibold tracking-tight"
         style={{ fontSize: size * 0.74 }}
       >
-        Grade<span className="grad-ink">AI</span>
+        Open <span className="grad-ink">Book</span>
       </span>
     </span>
   );

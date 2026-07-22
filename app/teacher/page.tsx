@@ -65,7 +65,7 @@ export default function TeacherDashboard() {
           <div>
             <h2 className="font-display text-xl font-semibold">Create a lesson with AI</h2>
             <p className="text-sm text-ink-soft mt-1">
-              Upload a PDF or paste text — GradeAI writes the summary, slides, notes, and quiz.
+              Upload a PDF or paste text — Open Book writes the summary, slides, notes, and quiz.
             </p>
           </div>
           <span className="chip">PDF · text · ≤20 pages</span>

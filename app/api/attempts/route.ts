@@ -93,18 +93,18 @@ function ruleRec(score: number, missed: string[], lessonTitle: string) {
   if (score >= 80)
     return {
       action: "advance" as const,
-      reason: `Strong work — ${score}%. You've got the core ideas, so GradeAI is unlocking the next lesson.`,
+      reason: `Strong work — ${score}%. You've got the core ideas, so Open Book is unlocking the next lesson.`,
     };
   if (score >= 50)
     return {
       action: "practice" as const,
-      reason: `${score}% — close. GradeAI will generate 3 targeted practice questions on ${
+      reason: `${score}% — close. Open Book will generate 3 targeted practice questions on ${
         missed.join(", ") || "the trickier parts"
       } before you move on.`,
     };
   return {
     action: "review" as const,
-    reason: `${score}% on ${lessonTitle}. GradeAI is reopening the lesson at ${
+    reason: `${score}% on ${lessonTitle}. Open Book is reopening the lesson at ${
       missed[0] ? `"${missed[0]}"` : "the start"
     } and will re-test you in 2 days.`,
   };

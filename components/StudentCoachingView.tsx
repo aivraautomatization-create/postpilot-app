@@ -3,6 +3,7 @@ import { AppShell } from "@/components/AppShell";
 import { RadarChart, BarRow, Ring } from "@/components/charts";
 import { CATEGORY_META, type StudentCoaching, type CoachCategory } from "@/lib/teacher-coaching";
 import type { CognitiveProfile, Mastery } from "@/lib/demo-data";
+import type { LearningEvent, ScheduledReview } from "@/lib/store";
 
 const CATEGORY_ORDER: CoachCategory[] = [
   "reach",
@@ -29,11 +30,15 @@ export function StudentCoachingView({
   coaching,
   profile,
   mastery,
+  events = [],
+  reviews = [],
 }: {
   student: { name: string; avatar: string; grade: string; avg: number; trend: "up" | "down"; risk: boolean };
   coaching: StudentCoaching;
   profile?: CognitiveProfile;
   mastery?: Mastery[];
+  events?: LearningEvent[];
+  reviews?: ScheduledReview[];
 }) {
   const radar = profile
     ? Object.entries(profile.dimensions)
@@ -41,6 +46,8 @@ export function StudentCoachingView({
         .map(([k, v]) => ({ label: DIM_LABELS[k], value: v }))
     : [];
   const weak = (mastery ?? []).filter((m) => m.mastery < 60).sort((a, b) => a.mastery - b.mastery);
+  const loopsMastery = (mastery ?? []).find((m) => m.concept === "Loops")?.mastery;
+  const loopsReviewQueued = reviews.some((r) => r.concept === "Loops");
 
   return (
     <AppShell
@@ -155,6 +162,27 @@ export function StudentCoachingView({
             </div>
           </div>
 
+          {/* Recent activity — the student's action shows up here automatically */}
+          {events.length > 0 && (
+            <div className="card p-6 rise border-l-4 border-l-mint">
+              <h3 className="font-display text-lg font-semibold flex items-center gap-2">
+                <span className="w-8 h-8 rounded-lg grid place-items-center text-sm bg-mint/10 text-mint">⚡</span>
+                Recent activity
+                <span className="chip border-mint/30 text-mint bg-mint/5 text-[0.6rem] py-0.5">live</span>
+              </h3>
+              <div className="mt-3 space-y-2">
+                {events.slice(0, 4).map((e, i) => (
+                  <div key={i} className="flex items-start gap-2 text-sm">
+                    <span className="text-mint mt-0.5">↑</span>
+                    <span className="text-ink-soft">
+                      {e.label} <span className="text-ink-faint">· {timeAgo(e.at)}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Strategies grouped by category */}
           {CATEGORY_ORDER.map((cat) => {
             const group = coaching.strategies.filter((s) => s.category === cat);
@@ -172,16 +200,26 @@ export function StudentCoachingView({
                   {meta.label}
                 </h3>
                 <div className="mt-4 space-y-3">
-                  {group.map((s) => (
-                    <div key={s.title} className="rounded-xl border border-line p-4">
-                      <div className="font-semibold text-sm">{s.title}</div>
-                      <p className="text-sm text-ink-soft mt-1 leading-relaxed">{s.detail}</p>
-                      <p className="text-xs mt-2 leading-relaxed">
-                        <span className="text-ink-faint">Why: </span>
-                        <span className="text-indigo">{s.rationale}</span>
-                      </p>
-                    </div>
-                  ))}
+                  {group.map((s) => {
+                    const autoDone = loopsReviewQueued && s.detail.toLowerCase().includes("spaced");
+                    return (
+                      <div key={s.title} className={`rounded-xl border p-4 ${autoDone ? "border-mint/30 bg-mint/5" : "border-line"}`}>
+                        <div className="font-semibold text-sm flex items-center gap-2">
+                          {s.title}
+                          {autoDone && (
+                            <span className="chip border-mint/30 text-mint bg-mint/10 text-[0.6rem] py-0.5">
+                              ✓ Auto-scheduled · Loops, in 2 days
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm text-ink-soft mt-1 leading-relaxed">{s.detail}</p>
+                        <p className="text-xs mt-2 leading-relaxed">
+                          <span className="text-ink-faint">Why: </span>
+                          <span className="text-indigo">{s.rationale}</span>
+                        </p>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             );
@@ -219,15 +257,42 @@ export function StudentCoachingView({
               Escalate if…
             </h3>
             <div className="mt-3 space-y-2">
-              {coaching.earlyWarning.map((w) => (
-                <div key={w} className="flex items-start gap-2 text-sm text-ink-soft">
-                  <span className="text-rose mt-0.5">›</span> {w}
-                </div>
-              ))}
+              {coaching.earlyWarning.map((w) => {
+                const isLoopsTrigger = loopsMastery != null && w.toLowerCase().includes("below 40");
+                const clear = isLoopsTrigger && loopsMastery! >= 45;
+                return (
+                  <div key={w} className="flex items-start gap-2 text-sm text-ink-soft">
+                    <span className={clear ? "text-mint mt-0.5" : "text-rose mt-0.5"}>{clear ? "✓" : "›"}</span>
+                    <span>
+                      {w}
+                      {isLoopsTrigger && (
+                        <span
+                          className={`chip ml-2 text-[0.6rem] py-0.5 ${
+                            clear ? "border-mint/30 text-mint bg-mint/5" : "border-amber/30 text-amber bg-amber/5"
+                          }`}
+                        >
+                          {clear ? `clear · Loops ${loopsMastery}%` : `watch · Loops ${loopsMastery}%`}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
     </AppShell>
   );
+}
+
+// Coarse relative time for the activity feed (server-rendered).
+function timeAgo(at: number): string {
+  const s = Math.max(0, Math.round((Date.now() - at) / 1000));
+  if (s < 60) return "just now";
+  const m = Math.round(s / 60);
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.round(h / 24)}d ago`;
 }

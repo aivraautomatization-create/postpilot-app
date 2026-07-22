@@ -136,7 +136,7 @@ export default function LessonViewer({ params }: { params: Promise<{ id: string 
                 <div key={mi}>
                   <div className="text-xs font-semibold text-ink">You</div>
                   <div className="text-sm text-ink-soft">{m.q}</div>
-                  <div className="text-xs font-semibold text-indigo mt-2">GradeAI</div>
+                  <div className="text-xs font-semibold text-indigo mt-2">Open Book</div>
                   <div className="text-sm text-ink-soft leading-relaxed">{m.a}</div>
                 </div>
               ))}

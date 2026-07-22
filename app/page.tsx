@@ -14,7 +14,7 @@ const DIMS = [
 
 const FEATURES = [
   { icon: "🧠", title: "It measures how you think", body: "A 35-minute Brain Profile measures attention, real short-term retention, comprehension, critical thinking, ethics, and AI literacy — not just right and wrong." },
-  { icon: "📄", title: "Upload once, get everything", body: "Drop in a PDF and GradeAI writes the summary, slides, speaker notes, flashcards, and a mixed-format quiz — in under two minutes." },
+  { icon: "📄", title: "Upload once, get everything", body: "Drop in a PDF and Open Book writes the summary, slides, speaker notes, flashcards, and a mixed-format quiz — in under two minutes." },
   { icon: "🎯", title: "Every lesson adapts", body: "Low retention gets shorter lessons and spaced reviews. Overconfident gets a self-test before advancing. The plan bends to the learner." },
   { icon: "💬", title: "An AI tutor that knows the material", body: "Students ask about any slide and get examples, analogies, and step-by-step help grounded in their own course content." },
   { icon: "📊", title: "Teachers see the whole class", body: "Average scores, weak topics, students at risk, and predicted exam readiness — updated as students learn." },
@@ -57,10 +57,10 @@ export default function Landing() {
             <h1 className="mt-6 font-display font-semibold tracking-tight text-[clamp(2.6rem,6vw,4.6rem)] leading-[0.98] rise" style={{ animationDelay: "80ms" }}>
               Every student learns differently.
               <br />
-              <span className="grad-ink">GradeAI adapts to each one.</span>
+              <span className="grad-ink">Open Book adapts to each one.</span>
             </h1>
             <p className="mt-6 text-lg text-ink-soft max-w-xl rise" style={{ animationDelay: "160ms" }}>
-              Instead of teaching everyone the same lesson, GradeAI measures how each
+              Instead of teaching everyone the same lesson, Open Book measures how each
               student thinks — attention, memory, reasoning — and reshapes the speed,
               difficulty, and explanations in real time.
             </p>
@@ -137,7 +137,7 @@ export default function Landing() {
           <div className="eyebrow">What makes it different</div>
           <h2 className="mt-3 font-display text-4xl font-semibold tracking-tight">
             Most tools grade the answer.
-            <br />GradeAI understands the <span className="grad-ink">learner.</span>
+            <br />Open Book understands the <span className="grad-ink">learner.</span>
           </h2>
         </div>
         <div className="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -222,7 +222,7 @@ export default function Landing() {
       <footer className="border-t border-line">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-faint">
           <Wordmark size={20} />
-          <div>© {new Date().getFullYear()} GradeAI · Built for the IE Hackathon</div>
+          <div>© {new Date().getFullYear()} Open Book · Built for the IE Hackathon</div>
         </div>
       </footer>
     </div>

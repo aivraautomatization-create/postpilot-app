@@ -2,9 +2,16 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "gradeai",
+      "name": "gradeai-dev",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
+      "cwd": "/Users/danielgarciarr/IE Hackatron/gradeai",
+      "port": 3000
+    },
+    {
+      "name": "gradeai-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start"],
       "cwd": "/Users/danielgarciarr/IE Hackatron/gradeai",
       "port": 3000
     }

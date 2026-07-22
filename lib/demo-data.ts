@@ -103,7 +103,7 @@ export const DEMO_RECOMMENDATION: Recommendation = {
   action: "review",
   lessonTitle: "Loops",
   reason:
-    "You scored 40% on the last Programming quiz, missing every question about loop termination. Because your profile also shows lower short-term retention, GradeAI is reopening Loops at the slide where you got stuck and will re-test you in 2 days rather than pushing ahead.",
+    "You scored 40% on the last Programming quiz, missing every question about loop termination. Because your profile also shows lower short-term retention, Open Book is reopening Loops at the slide where you got stuck and will re-test you in 2 days rather than pushing ahead.",
 };
 
 const DERIVATIVES_QUIZ: QuizQuestion[] = [
