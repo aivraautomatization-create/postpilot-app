@@ -124,7 +124,7 @@ export function StudentCoachingView({
               <h2 className="font-display text-lg font-semibold">Where he&apos;s behind</h2>
               <div className="mt-3 space-y-3">
                 {weak.map((m) => (
-                  <BarRow key={m.concept} label={m.concept} value={m.mastery} color={m.mastery < 50 ? "#f2506e" : "#f5a623"} />
+                  <BarRow key={m.concept} label={m.concept} value={m.mastery} color={m.mastery < 50 ? "#d9646b" : "#4169e1"} />
                 ))}
               </div>
             </div>
