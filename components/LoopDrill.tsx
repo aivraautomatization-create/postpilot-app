@@ -168,7 +168,7 @@ export function LoopDrill({
                   <span className="text-mint">{result.after}%</span>
                 </div>
                 <p className="text-sm text-ink-soft mt-3">
-                  GradeAI logged this and <span className="font-semibold text-ink">queued a review in {result.reviewDueInDays} days</span> so
+                  Open Book logged this and <span className="font-semibold text-ink">queued a review in {result.reviewDueInDays} days</span> so
                   it sticks. Your teacher sees the update automatically.
                 </p>
               </div>

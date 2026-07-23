@@ -4,6 +4,7 @@ import { use, useState } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/Logo";
 import { Ring } from "@/components/charts";
+import { Icon, type IconName } from "@/components/Icon";
 import { lessonById } from "@/lib/demo-data";
 
 type Graded = { id: string; correct: boolean; score: number; feedback: string };
@@ -14,9 +15,9 @@ type Result = {
 };
 
 const ACTION_META = {
-  advance: { icon: "🚀", label: "Advance", color: "#12b981", next: "/student" },
-  practice: { icon: "🎯", label: "Practice", color: "#f5a623", next: "/student" },
-  review: { icon: "🔁", label: "Review", color: "#f2506e", next: "/student" },
+  advance: { icon: "growth" as IconName, label: "Advance", color: "#4a9d6b", next: "/student" },
+  practice: { icon: "target" as IconName, label: "Practice", color: "#7c83e8", next: "/student" },
+  review: { icon: "repeat" as IconName, label: "Review", color: "#d9646b", next: "/student" },
 };
 
 export default function QuizPage({ params }: { params: Promise<{ id: string }> }) {
@@ -79,7 +80,7 @@ export default function QuizPage({ params }: { params: Promise<{ id: string }> }
           {/* Recommendation */}
           <div className="card mt-5 p-6 border-l-4 rise" style={{ borderLeftColor: meta.color, animationDelay: "120ms" }}>
             <div className="flex items-start gap-4">
-              <div className="text-3xl">{meta.icon}</div>
+              <div style={{ color: meta.color }}><Icon name={meta.icon} size={30} weight="duotone" /></div>
               <div>
                 <div className="font-display text-lg font-semibold" style={{ color: meta.color }}>
                   Next step: {meta.label}

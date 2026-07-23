@@ -195,7 +195,10 @@
   --color-violet: var(--chart-2);
   --color-sky: var(--chart-3);
   --color-mint: var(--success);
-  --color-amber: var(--warning);
+  /* legacy "amber" accent is retired — the palette has no amber, so decorative
+     amber chips (topics, bias, due, attention) resolve to royal blue. Genuine
+     warnings should use --warning / text-warning directly. */
+  --color-amber: var(--chart-2);
   --color-rose: var(--destructive);
 }
 

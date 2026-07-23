@@ -3,6 +3,7 @@
 import { use, useState } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/Logo";
+import { Icon } from "@/components/Icon";
 import { lessonById } from "@/lib/demo-data";
 
 export default function LessonViewer({ params }: { params: Promise<{ id: string }> }) {
@@ -55,7 +56,7 @@ export default function LessonViewer({ params }: { params: Promise<{ id: string 
               Notes
             </button>
             <button onClick={() => setAskOpen((v) => !v)} className={`btn text-xs px-3 py-1.5 ${askOpen ? "btn-primary" : "btn-ghost"}`}>
-              Ask AI ✨
+              Ask AI <Icon name="spark" size={14} weight="fill" />
             </button>
           </div>
         </div>

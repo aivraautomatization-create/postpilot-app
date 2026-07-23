@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { LineChart, BarRow } from "@/components/charts";
+import { Icon } from "@/components/Icon";
 import { DEMO_CLASS_ANALYTICS, DEMO_LESSONS, DEMO_TEACHER } from "@/lib/demo-data";
 
 const GEN_STEPS = [
@@ -81,11 +82,11 @@ export default function TeacherDashboard() {
             />
             <div className="flex gap-2">
               <label className="btn btn-ghost text-sm cursor-pointer">
-                📄 Choose PDF
+                <Icon name="file" size={16} weight="duotone" /> Choose PDF
                 <input type="file" accept=".pdf" className="hidden" />
               </label>
               <button onClick={startGeneration} className="btn btn-primary text-sm" disabled={!title.trim()}>
-                Generate lesson ✨
+                Generate lesson <Icon name="spark" size={16} weight="fill" />
               </button>
             </div>
           </div>

@@ -7,10 +7,10 @@ import { Icon, type IconName } from "@/components/Icon";
 
 const SUBJECT_COLORS: Record<string, string> = {
   Math: "#4169e1",
-  Physics: "#3aa8a0",
-  Biology: "#4a9d6b",
-  Programming: "#c98a3c",
-  Language: "#8b6fc9",
+  Physics: "#22b6c9",
+  Biology: "#35b28f",
+  Programming: "#7c83e8",
+  Language: "#9b84e6",
 };
 
 const TECHNIQUE_ICON: Record<string, IconName> = {

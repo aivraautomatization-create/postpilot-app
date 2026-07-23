@@ -36,13 +36,13 @@ export function NextAction({
           </div>
           {done ? (
             <p className="mt-2 text-sm text-ink-soft leading-relaxed max-w-2xl">
-              Done — Loops mastery is now <span className="font-semibold text-mint">{justDone?.after ?? loopsMastery}%</span>. GradeAI
+              Done — Loops mastery is now <span className="font-semibold text-mint">{justDone?.after ?? loopsMastery}%</span>. Open Book
               queued a review in <span className="font-semibold text-ink">2 days</span> so it sticks, and your teacher already sees the update.
             </p>
           ) : (
             <p className="mt-2 text-sm text-ink-soft leading-relaxed max-w-2xl">
               Loop termination is your weakest concept ({loopsMastery}%), and your profile shows fast-fading retention — so instead of a new
-              lesson, GradeAI picked one short, high-impact rep. Commit an answer before each reveal.
+              lesson, Open Book picked one short, high-impact rep. Commit an answer before each reveal.
             </p>
           )}
         </div>

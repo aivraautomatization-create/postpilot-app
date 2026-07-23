@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Wordmark } from "@/components/Logo";
+import { Icon } from "@/components/Icon";
+import { Avatar } from "@/components/Avatar";
 import { DEMO_TEACHER } from "@/lib/demo-data";
 
 export default function Login() {
@@ -23,7 +25,7 @@ export default function Login() {
             style={{ animationDelay: "80ms" }}
           >
             <div className="flex items-center gap-4">
-              <div className="text-4xl">🧑🏻‍💻</div>
+              <Avatar name="Daniel Rivera" size={48} />
               <div className="flex-1">
                 <div className="font-display text-lg font-semibold">Continue as Daniel</div>
                 <div className="text-sm text-ink-soft">Student · Grade 10 · has a Brain Profile</div>
@@ -38,7 +40,7 @@ export default function Login() {
             style={{ animationDelay: "160ms" }}
           >
             <div className="flex items-center gap-4">
-              <div className="text-4xl">{DEMO_TEACHER.avatar}</div>
+              <Avatar name={DEMO_TEACHER.name} size={48} />
               <div className="flex-1">
                 <div className="font-display text-lg font-semibold">Continue as {DEMO_TEACHER.name}</div>
                 <div className="text-sm text-ink-soft">Teacher · {DEMO_TEACHER.school} · 6 students</div>
@@ -53,7 +55,7 @@ export default function Login() {
             style={{ animationDelay: "240ms" }}
           >
             <div className="flex items-center gap-4">
-              <div className="text-4xl">🧠</div>
+              <span className="w-12 h-12 rounded-2xl grid place-items-center bg-primary/10 text-primary shrink-0"><Icon name="brain" size={26} weight="duotone" /></span>
               <div className="flex-1">
                 <div className="font-display text-lg font-semibold">New student</div>
                 <div className="text-sm text-ink-soft">Take the Brain Profile assessment first</div>

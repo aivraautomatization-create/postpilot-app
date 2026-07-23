@@ -2,7 +2,20 @@
 
 **Date:** 2026-07-22
 **Sub-project:** 1 of 4 (Foundation) — precedes Landing page, Teacher dashboard, Student dashboard
-**Status:** Approved design, pending implementation plan
+**Status:** Implemented (foundation). See addendum for the post-approval palette change.
+
+---
+
+## Addendum (2026-07-23) — palette changed from amber to the blue Open Book palette
+
+After the amber foundation was implemented, the accent decision was reversed: the
+signature is now the **deep-blue Open Book palette** (`--primary #194391`, royal
+`#4169e1`, slate neutrals), shipped in **both light (`:root`) and dark (`.dark`)**,
+with dark kept as the default. Everything else in this spec still holds — shadcn/ui
+base, dark-first, the type system (updated to **Fraunces display + Inter UI +
+JetBrains Mono**, per the palette's Inter), Lucide/Phosphor icons, shell contracts.
+Where sections below say "amber," read "deep blue"; status colors stay low-key and a
+red→amber→green scale is retained only for functional score/traffic-light indicators.
 
 ---
 

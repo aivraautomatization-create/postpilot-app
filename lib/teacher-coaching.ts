@@ -33,16 +33,18 @@ export type StudentCoaching = {
   hasFullProfile: boolean;
 };
 
+import type { IconName } from "@/components/Icon";
+
 export const CATEGORY_META: Record<
   CoachCategory,
-  { label: string; icon: string; color: string }
+  { label: string; icon: IconName; color: string }
 > = {
-  reach: { label: "How to reach him", icon: "🎯", color: "#8b3ff0" },
-  instruction: { label: "How to teach him", icon: "📚", color: "#4636f5" },
-  assessment: { label: "How to assess him", icon: "✍️", color: "#f5a623" },
-  grouping: { label: "Grouping", icon: "👥", color: "#12b981" },
-  conversation: { label: "1:1 talking points", icon: "💬", color: "#2b8fff" },
-  watch: { label: "Watch for", icon: "⚠️", color: "#f2506e" },
+  reach: { label: "How to reach him", icon: "target", color: "#8b6fc9" },
+  instruction: { label: "How to teach him", icon: "lessons", color: "#4169e1" },
+  assessment: { label: "How to assess him", icon: "quiz", color: "#c98a3c" },
+  grouping: { label: "Grouping", icon: "students", color: "#4a9d6b" },
+  conversation: { label: "1:1 talking points", icon: "chat", color: "#3aa8a0" },
+  watch: { label: "Watch for", icon: "warning", color: "#d9646b" },
 };
 
 // ── Rich, hand-built playbook for the demo hero ──────────────────────

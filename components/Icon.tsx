@@ -21,6 +21,8 @@ import {
   Path,
   ShieldCheck,
   Compass,
+  Warning,
+  ChatCircleText,
 } from "@phosphor-icons/react/dist/ssr";
 
 type IconWeight = "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
@@ -50,6 +52,8 @@ const MAP = {
   path: Path,
   shield: ShieldCheck,
   compass: Compass,
+  warning: Warning,
+  chat: ChatCircleText,
 } as const;
 
 export type IconName = keyof typeof MAP;

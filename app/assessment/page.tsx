@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Wordmark } from "@/components/Logo";
 import { RadarChart, BarRow } from "@/components/charts";
+import { Icon, type IconName } from "@/components/Icon";
 import bank from "@/supabase/seed/assessment-baseline-v1.json";
 
 /* ── types (loose mirror of the bank) ─────────────────────────────── */
@@ -165,8 +166,8 @@ export default function AssessmentPage() {
     return (
       <Frame>
         <div className="card p-10 max-w-2xl mx-auto text-center rise">
-          <div className="text-5xl">🧠</div>
-          <h1 className="mt-4 font-display text-3xl sm:text-4xl font-semibold tracking-tight">
+          <div className="mx-auto w-16 h-16 rounded-2xl grid place-items-center bg-primary/10 text-primary"><Icon name="brain" size={34} weight="duotone" /></div>
+          <h1 className="mt-5 font-display text-3xl sm:text-4xl font-semibold tracking-tight">
             Your Brain Profile
           </h1>
           <p className="mt-3 text-ink-soft leading-relaxed max-w-lg mx-auto">
@@ -174,14 +175,14 @@ export default function AssessmentPage() {
             so Open Book can shape every lesson to you. It&apos;s not a grade, it&apos;s a map.
           </p>
           <div className="mt-6 grid sm:grid-cols-3 gap-3 text-left">
-            {[
-              ["⏱", "~35 minutes", "one sitting, one module at a time"],
-              ["🎯", "No pass or fail", "honest answers → a better plan"],
-              ["🔁", "Retake each term", "watch the map change as you grow"],
-            ].map(([e, t, d]) => (
-              <div key={t as string} className="rounded-xl border border-line p-4">
-                <div className="text-xl">{e}</div>
-                <div className="font-semibold text-sm mt-1">{t}</div>
+            {([
+              ["clock", "~35 minutes", "one sitting, one module at a time"],
+              ["target", "No pass or fail", "honest answers → a better plan"],
+              ["repeat", "Retake each term", "watch the map change as you grow"],
+            ] as [IconName, string, string][]).map(([ic, t, d]) => (
+              <div key={t} className="rounded-xl border border-line p-4">
+                <span className="text-primary"><Icon name={ic} size={20} weight="duotone" /></span>
+                <div className="font-semibold text-sm mt-1.5">{t}</div>
                 <div className="text-xs text-ink-faint mt-0.5">{d}</div>
               </div>
             ))}

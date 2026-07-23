@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import { RadarChart, BarRow, Ring } from "@/components/charts";
+import { Icon } from "@/components/Icon";
+import { Avatar } from "@/components/Avatar";
 import { CATEGORY_META, type StudentCoaching, type CoachCategory } from "@/lib/teacher-coaching";
 import type { CognitiveProfile, Mastery } from "@/lib/demo-data";
 import type { LearningEvent, ScheduledReview } from "@/lib/store";
@@ -61,7 +63,7 @@ export function StudentCoachingView({
 
       {/* Header */}
       <div className="card mt-4 p-6 rise flex flex-wrap items-center gap-5">
-        <div className="text-5xl">{student.avatar}</div>
+        <Avatar name={student.name} size={64} />
         <div className="flex-1 min-w-0">
           <h1 className="font-display text-3xl font-semibold tracking-tight">{student.name}</h1>
           <div className="text-sm text-ink-faint">{student.grade} · Class 10-B</div>
@@ -166,7 +168,7 @@ export function StudentCoachingView({
           {events.length > 0 && (
             <div className="card p-6 rise border-l-4 border-l-mint">
               <h3 className="font-display text-lg font-semibold flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg grid place-items-center text-sm bg-mint/10 text-mint">⚡</span>
+                <span className="w-8 h-8 rounded-lg grid place-items-center bg-mint/10 text-mint"><Icon name="bolt" size={17} weight="duotone" /></span>
                 Recent activity
                 <span className="chip border-mint/30 text-mint bg-mint/5 text-[0.6rem] py-0.5">live</span>
               </h3>
@@ -192,10 +194,10 @@ export function StudentCoachingView({
               <div key={cat} className="card p-6 rise">
                 <h3 className="font-display text-lg font-semibold flex items-center gap-2">
                   <span
-                    className="w-8 h-8 rounded-lg grid place-items-center text-sm"
-                    style={{ background: `${meta.color}14`, color: meta.color }}
+                    className="w-8 h-8 rounded-lg grid place-items-center"
+                    style={{ background: `${meta.color}1f`, color: meta.color }}
                   >
-                    {meta.icon}
+                    <Icon name={meta.icon} size={17} weight="duotone" />
                   </span>
                   {meta.label}
                 </h3>
@@ -228,7 +230,7 @@ export function StudentCoachingView({
           {/* 1:1 talking points */}
           <div className="card p-6 rise">
             <h3 className="font-display text-lg font-semibold flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg grid place-items-center text-sm bg-sky/10 text-sky">💬</span>
+              <span className="w-8 h-8 rounded-lg grid place-items-center bg-sky/10 text-sky"><Icon name="chat" size={17} weight="duotone" /></span>
               Before your next 1:1
             </h3>
             <ol className="mt-4 space-y-2">
@@ -253,7 +255,7 @@ export function StudentCoachingView({
           {/* Early warning */}
           <div className="card p-6 rise border-l-4 border-l-rose">
             <h3 className="font-display text-lg font-semibold flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg grid place-items-center text-sm bg-rose/10 text-rose">⚠️</span>
+              <span className="w-8 h-8 rounded-lg grid place-items-center bg-rose/10 text-rose"><Icon name="warning" size={17} weight="duotone" /></span>
               Escalate if…
             </h3>
             <div className="mt-3 space-y-2">
