@@ -92,9 +92,13 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero — constellation cosmos */}
+      {/* Hero — dark 3D book, deliberately not part of the bone-white scope below */}
       <BookHero />
 
+      {/* Everything below the hero: bone-white scope (see .theme-bone in globals.css).
+          Scoped to this subtree only — login/student/teacher/assessment keep the
+          site's normal dark theme untouched. */}
+      <div className="theme-bone bg-background text-foreground">
       {/* Trust strip */}
       <section className="border-y border-line bg-card/40">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-9 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -226,6 +230,7 @@ export default function Landing() {
           <div>© 2026 Open Book · Built for the IE Hackathon</div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

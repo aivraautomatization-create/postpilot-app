@@ -70,6 +70,53 @@
     0 24px 48px -20px rgba(25, 67, 145, 0.2);
 }
 
+/* Bone-white scope — the landing page's non-hero sections only. Scoped as a
+   class (not applied to :root/.dark) so login/student/teacher/assessment
+   keep the site's normal dark theme untouched. Same token set as :root,
+   just warmed from pure white to a bone tone; brand blue stays identical. */
+.theme-bone {
+  --background: #f7f3ea;
+  --foreground: #171b26;
+  /* Cards/bands sit a shade darker than the page background (not brighter
+     white) so alternating sections read as distinct surfaces. */
+  --card: #efe7d6;
+  --card-foreground: #171b26;
+  --popover: #efe7d6;
+  --popover-foreground: #171b26;
+
+  --primary: #194391;
+  --primary-foreground: #ffffff;
+  --secondary: #e3e8f2;
+  --secondary-foreground: #194391;
+  --muted: #e9e0c9;
+  --muted-foreground: #706a5c;
+  --accent: #e9e0c9;
+  --accent-foreground: #194391;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #ddd2b8;
+  --input: #efe7d6;
+  --ring: #194391;
+
+  --chart-1: #194391;
+  --chart-2: #4169e1;
+  --chart-3: #7ca3f5;
+  --chart-4: #a5c2f9;
+  --chart-5: #dce6f9;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #ef4444;
+  --faint: #9c9484;
+
+  --shadow-color: #000000;
+  --shadow-opacity: 0.08;
+  --radius-card: 0.75rem;
+  --shadow-soft: 0 1px 2px rgba(23, 20, 10, 0.05), 0 8px 24px -14px rgba(23, 20, 10, 0.1);
+  --shadow-lift: 0 2px 4px rgba(23, 20, 10, 0.06), 0 24px 48px -20px rgba(25, 67, 145, 0.18);
+}
+
 .dark {
   --background: #0f172a;
   --foreground: #f8fafc;
