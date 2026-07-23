@@ -40,7 +40,11 @@ export function ModuleViewer({ module, role }: { module: Module; role: "student"
   function toggleDone(id: string) {
     setDone((d) => {
       const n = new Set(d);
-      n.has(id) ? n.delete(id) : n.add(id);
+      if (n.has(id)) {
+        n.delete(id);
+      } else {
+        n.add(id);
+      }
       return n;
     });
   }
@@ -123,7 +127,6 @@ export function ModuleViewer({ module, role }: { module: Module; role: "student"
                     role={role}
                     open={openId === it.id}
                     done={done.has(it.id)}
-                    suffix={suffix}
                     onToggleOpen={() => setOpenId(openId === it.id ? null : it.id)}
                     onToggleDone={() => toggleDone(it.id)}
                   />
@@ -146,7 +149,6 @@ function ContentRow({
   role,
   open,
   done,
-  suffix,
   onToggleOpen,
   onToggleDone,
 }: {
@@ -154,7 +156,6 @@ function ContentRow({
   role: "student" | "teacher";
   open: boolean;
   done: boolean;
-  suffix: string;
   onToggleOpen: () => void;
   onToggleDone: () => void;
 }) {

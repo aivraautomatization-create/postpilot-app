@@ -79,10 +79,19 @@ export default function AssessmentPage() {
   const items = itemsFor(mod);
   const item = items[ii];
 
+  // Reset the countdown when a new module starts running. Adjusting state
+  // during render (React's endorsed pattern for "reset state when a value
+  // changes") instead of in an effect avoids an extra render pass.
+  const [prevModuleKey, setPrevModuleKey] = useState<string | null>(null);
+  const moduleKey = phase === "run" ? `${mi}` : null;
+  if (moduleKey !== null && moduleKey !== prevModuleKey) {
+    setPrevModuleKey(moduleKey);
+    setTimeLeft(mod.time_limit_s);
+  }
+
   /* module timer */
   useEffect(() => {
     if (phase !== "run") return;
-    setTimeLeft(mod.time_limit_s);
     const t = setInterval(() => {
       setTimeLeft((v) => {
         if (v <= 1) {
@@ -97,10 +106,17 @@ export default function AssessmentPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mi, phase]);
 
-  useEffect(() => {
-    itemStart.current = Date.now();
+  // Reset per-item state the same way when the current item changes.
+  const [prevItemKey, setPrevItemKey] = useState<string | null>(null);
+  const itemKey = `${mi}-${ii}`;
+  if (itemKey !== prevItemKey) {
+    setPrevItemKey(itemKey);
     setConfidence(70);
     setOpenText("");
+  }
+
+  useEffect(() => {
+    itemStart.current = Date.now();
   }, [ii, mi]);
 
   function advanceModule() {

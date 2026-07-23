@@ -48,7 +48,9 @@ async function structured<T>(
 }
 
 // Minimal zod→JSON-Schema shim (enough for our flat object schemas).
-// Avoids pulling a converter dep for a hackathon build.
+// Avoids pulling a converter dep for a hackathon build. Takes the schema
+// only to keep call sites self-documenting about what they're loosening.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function zodToJsonLoose(_schema: z.ZodType): Record<string, unknown> {
   return { type: "object", additionalProperties: true };
 }
