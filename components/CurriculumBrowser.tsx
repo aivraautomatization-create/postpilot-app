@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
+import { Icon } from "@/components/Icon";
 import {
   DEMO_MODULES,
   CONTENT_META,
@@ -13,8 +14,8 @@ import {
 } from "@/lib/curriculum";
 
 const USER = {
-  student: { name: "Daniel Rivera", avatar: "🧑🏻‍💻", sub: "Grade 10 · Northgate High" },
-  teacher: { name: "Ms. Carter", avatar: "👩🏽‍🏫", sub: "Northgate High" },
+  student: { name: "Daniel Rivera", sub: "Grade 10 · Northgate High" },
+  teacher: { name: "Ms. Carter", sub: "Northgate High" },
 };
 
 const SUBJECTS = ["Math", "Physics", "Programming", "Biology", "Language"];
@@ -139,7 +140,7 @@ export function CurriculumBrowser({ role }: { role: "student" | "teacher" }) {
                 {(Object.keys(CONTENT_META) as ContentType[]).map((t) =>
                   counts[t] ? (
                     <span key={t} className="chip text-[0.66rem] py-1">
-                      <span style={{ color: CONTENT_META[t].color }}>{CONTENT_META[t].icon}</span>
+                      <span style={{ color: CONTENT_META[t].color }}><Icon name={CONTENT_META[t].icon} size={13} weight="fill" /></span>
                       {counts[t]} {counts[t] === 1 ? CONTENT_META[t].label : CONTENT_META[t].plural}
                     </span>
                   ) : null

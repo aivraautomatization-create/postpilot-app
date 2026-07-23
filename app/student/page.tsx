@@ -46,7 +46,7 @@ export default function StudentDashboard() {
     <AppShell
       role="student"
       active="Dashboard"
-      user={{ name: "Daniel Rivera", avatar: "🧑🏻‍💻", sub: "Grade 10 · Northgate High" }}
+      user={{ name: "Daniel Rivera", sub: "Grade 10 · Northgate High" }}
     >
       <div className="rise">
         <div className="eyebrow">Tuesday, learning plan</div>

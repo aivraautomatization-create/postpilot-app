@@ -29,7 +29,7 @@ export function AppShell({
 }: {
   role: "student" | "teacher";
   active: string;
-  user: { name: string; avatar: string; sub: string };
+  user: { name: string; sub: string };
   children: React.ReactNode;
 }) {
   const nav = role === "student" ? STUDENT_NAV : TEACHER_NAV;

@@ -55,7 +55,7 @@ export function StudentCoachingView({
     <AppShell
       role="teacher"
       active="Students"
-      user={{ name: "Ms. Carter", avatar: "👩🏽‍🏫", sub: "Northgate High" }}
+      user={{ name: "Ms. Carter", sub: "Northgate High" }}
     >
       <Link href="/teacher#roster" className="text-sm text-ink-soft hover:text-ink transition">
         ← All students

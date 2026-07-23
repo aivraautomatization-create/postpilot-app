@@ -32,7 +32,7 @@ export default function ProfilePage() {
     <AppShell
       role="student"
       active="Brain Profile"
-      user={{ name: "Daniel Rivera", avatar: "🧑🏻‍💻", sub: "Grade 10 · Northgate High" }}
+      user={{ name: "Daniel Rivera", sub: "Grade 10 · Northgate High" }}
     >
       <div className="rise">
         <div className="eyebrow">Brain Profile · v1 · retake each term</div>
@@ -71,7 +71,7 @@ export default function ProfilePage() {
                 <BarRow
                   label={m.label}
                   value={d[m.key]}
-                  color={d[m.key] < 50 ? "#f2506e" : d[m.key] >= 80 ? "#12b981" : "#4636f5"}
+                  color={d[m.key] < 50 ? "#d9646b" : d[m.key] >= 80 ? "#12b981" : "#4169e1"}
                 />
                 <p className="text-xs text-ink-faint mt-1 ml-31 pl-0.5">{m.note}</p>
               </div>
@@ -85,8 +85,8 @@ export default function ProfilePage() {
         <h2 className="font-display text-xl font-semibold">What your profile changes</h2>
         <div className="mt-4 grid md:grid-cols-3 gap-4">
           {[
-            { s: "Retention 42", a: "Lessons are chunked shorter and every lesson schedules a review 2 days later.", c: "#f2506e" },
-            { s: "Overconfident +18", a: "A quick self-test is required before “advance” unlocks — your confidence gets feedback too.", c: "#f5a623" },
+            { s: "Retention 42", a: "Lessons are chunked shorter and every lesson schedules a review 2 days later.", c: "#d9646b" },
+            { s: "Overconfident +18", a: "A quick self-test is required before “advance” unlocks — your confidence gets feedback too.", c: "#4169e1" },
             { s: "Numeracy 88", a: "Math quizzes start at higher difficulty and skip-ahead is offered when you're cruising.", c: "#12b981" },
           ].map((r) => (
             <div key={r.s} className="rounded-xl border border-line p-4">

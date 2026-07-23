@@ -35,7 +35,7 @@ export default function TeacherDashboard() {
     <AppShell
       role="teacher"
       active="Overview"
-      user={{ name: DEMO_TEACHER.name, avatar: DEMO_TEACHER.avatar, sub: DEMO_TEACHER.school }}
+      user={{ name: DEMO_TEACHER.name, sub: DEMO_TEACHER.school }}
     >
       <div className="rise">
         <div className="eyebrow">Class 10-B · 6 students</div>
@@ -144,7 +144,7 @@ export default function TeacherDashboard() {
                 key={s.subject}
                 label={s.subject}
                 value={s.score}
-                color={s.score < 60 ? "#f2506e" : s.score < 75 ? "#f5a623" : "#12b981"}
+                color={s.score < 60 ? "#d9646b" : s.score < 75 ? "#4169e1" : "#12b981"}
               />
             ))}
           </div>

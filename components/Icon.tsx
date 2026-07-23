@@ -23,6 +23,8 @@ import {
   Compass,
   Warning,
   ChatCircleText,
+  Play,
+  PencilSimpleLine,
 } from "@phosphor-icons/react/dist/ssr";
 
 type IconWeight = "thin" | "light" | "regular" | "bold" | "fill" | "duotone";
@@ -54,6 +56,8 @@ const MAP = {
   compass: Compass,
   warning: Warning,
   chat: ChatCircleText,
+  play: Play,
+  pencil: PencilSimpleLine,
 } as const;
 
 export type IconName = keyof typeof MAP;

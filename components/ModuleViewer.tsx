@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
+import { Icon } from "@/components/Icon";
 import {
   CONTENT_META,
   SUBJECT_COLORS,
@@ -12,8 +13,8 @@ import {
 } from "@/lib/curriculum";
 
 const USER = {
-  student: { name: "Daniel Rivera", avatar: "🧑🏻‍💻", sub: "Grade 10 · Northgate High" },
-  teacher: { name: "Ms. Carter", avatar: "👩🏽‍🏫", sub: "Northgate High" },
+  student: { name: "Daniel Rivera", sub: "Grade 10 · Northgate High" },
+  teacher: { name: "Ms. Carter", sub: "Northgate High" },
 };
 
 const TYPE_ORDER: ContentType[] = ["video", "textbook", "assignment", "practice_test"];
@@ -96,7 +97,7 @@ export function ModuleViewer({ module, role }: { module: Module; role: "student"
             <section key={type}>
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-display text-lg font-semibold flex items-center gap-2">
-                  <span style={{ color: meta.color }}>{meta.icon}</span> {meta.plural}
+                  <span style={{ color: meta.color }}><Icon name={meta.icon} size={18} weight="duotone" /></span> {meta.plural}
                   <span className="text-ink-faint text-sm font-normal">({group.length})</span>
                 </h2>
                 {role === "teacher" && (
@@ -175,10 +176,10 @@ function ContentRow({
           </button>
         )}
         <div
-          className="w-9 h-9 rounded-xl grid place-items-center shrink-0 text-sm"
-          style={{ background: `${meta.color}14`, color: meta.color }}
+          className="w-9 h-9 rounded-xl grid place-items-center shrink-0"
+          style={{ background: `${meta.color}1f`, color: meta.color }}
         >
-          {meta.icon}
+          <Icon name={meta.icon} size={17} weight="duotone" />
         </div>
         <div className="min-w-0 flex-1">
           <div className={`font-semibold truncate ${done ? "text-ink-faint line-through" : ""}`}>
@@ -232,7 +233,7 @@ function ContentRow({
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <label className="btn btn-ghost text-xs cursor-pointer">
-                  📎 Attach work
+                  <Icon name="upload" size={14} weight="duotone" /> Attach work
                   <input type="file" className="hidden" />
                 </label>
                 <button onClick={onToggleDone} className="btn btn-primary text-xs">

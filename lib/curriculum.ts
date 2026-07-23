@@ -28,23 +28,25 @@ export type Module = {
   items: ContentItem[];
 };
 
+import type { IconName } from "@/components/Icon";
+
 export const CONTENT_META: Record<
   ContentType,
-  { label: string; plural: string; icon: string; color: string; action: string }
+  { label: string; plural: string; icon: IconName; color: string; action: string }
 > = {
-  video: { label: "Video", plural: "Videos", icon: "▶", color: "#f2506e", action: "Watch" },
-  textbook: { label: "Textbook", plural: "Textbooks", icon: "📖", color: "#2b8fff", action: "Read" },
-  assignment: { label: "Assignment", plural: "Assignments", icon: "✎", color: "#f5a623", action: "Open" },
-  practice_test: { label: "Practice test", plural: "Practice tests", icon: "✓", color: "#12b981", action: "Start" },
+  video: { label: "Video", plural: "Videos", icon: "play", color: "#d9646b", action: "Watch" },
+  textbook: { label: "Textbook", plural: "Textbooks", icon: "lessons", color: "#4169e1", action: "Read" },
+  assignment: { label: "Assignment", plural: "Assignments", icon: "pencil", color: "#c98a3c", action: "Open" },
+  practice_test: { label: "Practice test", plural: "Practice tests", icon: "quiz", color: "#4a9d6b", action: "Start" },
 };
 
 export const SUBJECT_COLORS: Record<string, string> = {
-  Math: "#4636f5",
-  Physics: "#2b8fff",
-  Biology: "#12b981",
-  Programming: "#f5a623",
-  Language: "#8b3ff0",
-  "Computer Science": "#f5a623",
+  Math: "#4169e1",
+  Physics: "#22b6c9",
+  Biology: "#35b28f",
+  Programming: "#c98a3c",
+  Language: "#8b6fc9",
+  "Computer Science": "#c98a3c",
 };
 
 export const DEMO_MODULES: Module[] = [
