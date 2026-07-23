@@ -3,7 +3,8 @@ import { Wordmark } from "@/components/Logo";
 import { Hero3D } from "@/components/Hero3D";
 import { Reveal } from "@/components/Reveal";
 import { Icon, type IconName } from "@/components/Icon";
-import { RadarChart } from "@/components/charts";
+import { RadarChart, BarRow } from "@/components/charts";
+import { SectionWithMockup } from "@/components/blocks/section-with-mockup";
 import { DEMO_PROFILE } from "@/lib/demo-data";
 
 const DIMS = [
@@ -24,6 +25,55 @@ const FEATURES: { icon: IconName; title: string; body: string }[] = [
   { icon: "repeat", title: "Nothing gets forgotten", body: "Spaced repetition schedules reviews right before a concept would fade, turning cramming into real retention." },
 ];
 
+// Real-product mockups for the showcase sections — no stock photography.
+function TutorMockup() {
+  return (
+    <div className="rounded-2xl bg-paper border border-line overflow-hidden">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-line">
+        <span className="w-7 h-7 rounded-full bg-primary/10 text-primary grid place-items-center"><Icon name="tutor" size={15} weight="duotone" /></span>
+        <span className="text-sm font-semibold">AI Tutor</span>
+        <span className="ml-auto chip text-[0.6rem] py-0.5">Loops</span>
+      </div>
+      <div className="p-4 space-y-3">
+        <div className="ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-primary/15 px-3.5 py-2.5 text-sm">
+          I don&apos;t get why my while-loop never stops.
+        </div>
+        <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-secondary px-3.5 py-2.5 text-sm text-ink-soft leading-relaxed">
+          Check the update step — if the variable never crosses the condition, it loops forever. Want to trace it with me, line by line?
+        </div>
+        <div className="flex items-center gap-2 rounded-full border border-line px-3.5 py-2 text-xs text-ink-faint">
+          <span>Ask about any slide…</span>
+          <Icon name="spark" size={13} weight="fill" className="ml-auto text-primary" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AnalyticsMockup() {
+  return (
+    <div className="rounded-2xl bg-paper border border-line p-5">
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-semibold">Strength by subject</span>
+        <span className="chip text-[0.6rem] py-0.5">Class 10-B</span>
+      </div>
+      <div className="mt-4 space-y-3">
+        <BarRow label="Math" value={82} color="#4169e1" />
+        <BarRow label="Physics" value={68} color="#22b6c9" />
+        <BarRow label="Programming" value={58} color="#c98a3c" />
+      </div>
+      <div className="mt-4 pt-4 border-t border-line grid grid-cols-2 gap-3 text-sm">
+        <div className="rounded-xl border border-rose/20 bg-rose/5 p-2.5">
+          <div className="text-[10px] font-semibold text-rose uppercase tracking-wider">2 at risk</div>
+        </div>
+        <div className="rounded-xl border border-mint/20 bg-mint/5 p-2.5">
+          <div className="text-[10px] font-semibold text-mint uppercase tracking-wider">3 top performers</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const STEPS = [
   { n: "01", icon: "upload" as IconName, t: "Teacher uploads a lesson", d: "PDF, slides, or pasted text." },
   { n: "02", icon: "spark" as IconName, t: "AI builds the materials", d: "Slides, notes, flashcards, quiz." },
@@ -42,7 +92,7 @@ export default function Landing() {
             <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-ink-soft">
               <a href="#features" className="hover:text-ink transition-colors">Features</a>
               <a href="#how" className="hover:text-ink transition-colors">How it works</a>
-              <a href="#pricing" className="hover:text-ink transition-colors">Pricing</a>
+              <a href="#contact" className="hover:text-ink transition-colors">Contact</a>
             </nav>
             <div className="flex items-center gap-2">
               <Link href="/login" className="btn btn-ghost text-sm">Log in</Link>
@@ -175,6 +225,21 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* Showcase — real product mockups, not stock photography */}
+      <SectionWithMockup
+        eyebrow="For students"
+        title={<>An AI tutor that actually <span className="grad-ink">knows the lesson.</span></>}
+        description="No generic chatbot. The tutor is grounded in the exact material a student is stuck on, and answers with the same worked-example approach the study plan uses — so help is consistent, not improvised."
+        mockup={<TutorMockup />}
+      />
+      <SectionWithMockup
+        eyebrow="For teachers"
+        title={<>See the whole class, <span className="grad-ink">not just the average.</span></>}
+        description="Strength by subject, students at risk, and who's ready to advance — computed from real quiz data as students work, not a report you have to build yourself."
+        mockup={<AnalyticsMockup />}
+        reverseLayout
+      />
+
       {/* How it works */}
       <section id="how" className="bg-card/40 border-y border-line">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-28">
@@ -203,40 +268,27 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="pricing" className="max-w-6xl mx-auto px-5 sm:px-8 py-28">
-        <Reveal className="text-center max-w-2xl mx-auto">
-          <div className="eyebrow">Pricing</div>
-          <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3rem)] font-semibold tracking-tight">Simple plans for every classroom.</h2>
+      {/* Contact / custom pricing */}
+      <section id="contact" className="max-w-6xl mx-auto px-5 sm:px-8 py-28">
+        <Reveal>
+          <div className="card mesh p-10 sm:p-14 text-center relative overflow-hidden">
+            <div className="eyebrow">Pricing</div>
+            <h2 className="mt-3 font-display text-[clamp(2rem,4.5vw,3.2rem)] font-semibold tracking-tight max-w-2xl mx-auto leading-[1.05]">
+              Every school is different. <span className="grad-ink">So is the price.</span>
+            </h2>
+            <p className="mt-4 text-ink-soft max-w-lg mx-auto leading-relaxed">
+              Open Book is priced around your school or district — class count, rostering
+              needs, and rollout timeline all factor in. Talk to us and we&apos;ll put
+              together a plan that fits.
+            </p>
+            <div className="mt-8 flex justify-center flex-wrap gap-3">
+              <a href="mailto:hello@openbook.school" className="btn btn-primary">
+                Contact sales <Icon name="chat" size={16} weight="fill" />
+              </a>
+              <Link href="/student" className="btn btn-ghost">Try the demo first</Link>
+            </div>
+          </div>
         </Reveal>
-        <div className="mt-14 grid md:grid-cols-3 gap-5 items-start">
-          {[
-            { name: "Classroom", price: "Free", tag: "For a single teacher", features: ["Up to 30 students", "AI lessons & quizzes", "Brain Profile assessment", "Class analytics"], cta: "Get started", primary: false },
-            { name: "School", price: "$6", unit: "/student/mo", tag: "Most popular", features: ["Everything in Classroom", "AI tutor with RAG", "Spaced repetition engine", "Predicted exam readiness", "Priority generation"], cta: "Start free trial", primary: true },
-            { name: "District", price: "Custom", tag: "For many schools", features: ["Everything in School", "SSO & rostering", "Data residency controls", "Dedicated support"], cta: "Contact sales", primary: false },
-          ].map((p, i) => (
-            <Reveal key={p.name} delay={i * 0.08} className="h-full">
-              <div className={`card p-7 relative h-full ${p.primary ? "border-primary/40 shadow-lift" : ""}`}>
-                {p.primary
-                  ? <div className="absolute -top-3 left-7 chip bg-primary text-primary-foreground border-transparent font-semibold">{p.tag}</div>
-                  : <div className="text-sm text-ink-faint">{p.tag}</div>}
-                <div className="mt-3 font-display text-xl font-semibold">{p.name}</div>
-                <div className="mt-2 flex items-baseline gap-1">
-                  <span className="font-display text-4xl font-semibold">{p.price}</span>
-                  {p.unit && <span className="text-ink-faint text-sm">{p.unit}</span>}
-                </div>
-                <ul className="mt-5 space-y-2.5 text-sm">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-ink-soft">
-                      <Icon name="quiz" size={16} weight="fill" className="text-primary mt-0.5 shrink-0" /> {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/login" className={`btn w-full mt-6 ${p.primary ? "btn-primary" : "btn-ghost"}`}>{p.cta}</Link>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       {/* CTA */}
