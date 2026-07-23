@@ -77,7 +77,7 @@ export function BookHeroContainer({
             <Canvas
               dpr={[1, 1.75]}
               gl={{ antialias: true, powerPreference: "high-performance" }}
-              camera={{ position: [0, 1.0, 6.4], fov: 34 }}
+              camera={{ position: [0, 1.0, 6.9], fov: 33 }}
             >
               <BookScene progress={scrollYProgress} />
             </Canvas>

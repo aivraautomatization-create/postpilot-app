@@ -60,7 +60,7 @@ export function BookModel({ progress }: { progress: MotionValue<number> }) {
       {/* back cover — static base the book rests on */}
       <mesh position={[0, 0, -PAGE_BLOCK_THICKNESS / 2 - COVER_THICKNESS / 2 - 0.01]}>
         <boxGeometry args={[HALF_WIDTH * 2, HEIGHT, COVER_THICKNESS]} />
-        <meshPhysicalMaterial color="#1a2338" roughness={0.48} metalness={0.15} clearcoat={0.35} />
+        <meshPhysicalMaterial color="#171f33" roughness={0.48} metalness={0.15} clearcoat={0.35} />
       </mesh>
 
       {/* page block — static. Kept dark (not parchment) so the HTML headline
@@ -109,17 +109,18 @@ export function BookModel({ progress }: { progress: MotionValue<number> }) {
           <boxGeometry args={[HALF_WIDTH * 2, HEIGHT, COVER_THICKNESS]} />
           <meshPhysicalMaterial
             ref={coverMat}
-            color="#1e2a42"
+            color="#141b2c"
             roughness={0.28}
             metalness={0.25}
             clearcoat={0.6}
             clearcoatRoughness={0.2}
           />
         </mesh>
-        {/* recessed panel — gives the flat cover a hint of dimension under the key light */}
+        {/* recessed panel — noticeably lighter than the cover so the
+            silhouette reads clearly even before the key light hits it */}
         <mesh position={[HALF_WIDTH, 0.28, COVER_THICKNESS / 2 + 0.0005]}>
           <planeGeometry args={[HALF_WIDTH * 1.3, HEIGHT * 0.42]} />
-          <meshStandardMaterial color="#2c3a58" roughness={0.5} />
+          <meshStandardMaterial color="#3c4f78" roughness={0.5} />
         </mesh>
         {/* short foil title rule — abstract mark, headline itself lives in the HTML overlay */}
         <mesh position={[HALF_WIDTH, -HEIGHT * 0.22, COVER_THICKNESS / 2 + 0.001]}>

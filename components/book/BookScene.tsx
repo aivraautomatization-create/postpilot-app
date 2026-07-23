@@ -14,7 +14,7 @@ export function BookScene({ progress }: { progress: MotionValue<number> }) {
     const eased = easeInOutCubic(clampMap(progress.get(), 0, 1, 0, 1));
     const targetX = THREE.MathUtils.lerp(0, -0.35, eased);
     const targetY = THREE.MathUtils.lerp(1.0, 1.6, eased);
-    const targetZ = THREE.MathUtils.lerp(6.4, 4.6, eased);
+    const targetZ = THREE.MathUtils.lerp(6.9, 5.0, eased);
 
     // react-three-fiber's documented pattern: mutate the three.js camera imperatively
     // inside useFrame rather than via React state, so the dolly stays 60fps-smooth.
@@ -48,7 +48,7 @@ export function BookScene({ progress }: { progress: MotionValue<number> }) {
           intensity={1.4}
           radius={0.82}
         />
-        <Vignette eskil={false} offset={0.25} darkness={0.9} />
+        <Vignette eskil={false} offset={0.35} darkness={0.5} />
       </EffectComposer>
     </>
   );
