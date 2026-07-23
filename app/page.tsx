@@ -1,20 +1,10 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/Logo";
-import { Hero3D } from "@/components/Hero3D";
+import { BookHero } from "@/components/BookHero";
 import { Reveal } from "@/components/Reveal";
 import { Icon, type IconName } from "@/components/Icon";
-import { RadarChart, BarRow } from "@/components/charts";
+import { BarRow } from "@/components/charts";
 import { SectionWithMockup } from "@/components/blocks/section-with-mockup";
-import { DEMO_PROFILE } from "@/lib/demo-data";
-
-const DIMS = [
-  { label: "Retention", value: DEMO_PROFILE.dimensions.retention },
-  { label: "Attention", value: DEMO_PROFILE.dimensions.attention },
-  { label: "Numeracy", value: DEMO_PROFILE.dimensions.numeracy },
-  { label: "Critical", value: DEMO_PROFILE.dimensions.critical_thinking },
-  { label: "Ethics", value: DEMO_PROFILE.dimensions.ethical_reasoning },
-  { label: "AI literacy", value: DEMO_PROFILE.dimensions.ai_literacy },
-];
 
 const FEATURES: { icon: IconName; title: string; body: string }[] = [
   { icon: "brain", title: "It measures how you think", body: "A Brain Profile measures attention, real short-term retention, comprehension, critical thinking, ethics, and AI literacy — not just right and wrong." },
@@ -103,86 +93,7 @@ export default function Landing() {
       </header>
 
       {/* Hero — constellation cosmos */}
-      <section className="relative overflow-hidden">
-        <Hero3D className="absolute inset-0 -top-24 h-[calc(100%+6rem)] w-full" />
-        {/* legibility scrim: dark on the left, clear over the constellation on the right */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-background via-background/65 to-background/10" />
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-background/30 via-transparent to-background" />
-
-        <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-28 lg:pt-28 lg:pb-36 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center min-h-[86vh]">
-          <div>
-            <div className="chip rise" style={{ animationDelay: "0ms" }}>
-              <span className="w-1.5 h-1.5 rounded-full bg-primary" style={{ boxShadow: "0 0 8px 2px color-mix(in srgb, var(--primary) 55%, transparent)" }} />
-              The AI learning operating system for schools
-            </div>
-            <h1 className="mt-6 font-display font-semibold tracking-tight text-[clamp(2.7rem,6.4vw,5rem)] leading-[0.95] rise" style={{ animationDelay: "90ms" }}>
-              Every student
-              <br />learns differently.
-              <br /><span className="grad-ink">Open Book adapts</span>
-              <br />to each one.
-            </h1>
-            <p className="mt-7 text-lg text-ink-soft max-w-md rise" style={{ animationDelay: "180ms" }}>
-              It measures how a student actually thinks — attention, memory,
-              reasoning — then reshapes the pace, difficulty, and explanations in
-              real time.
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3 rise" style={{ animationDelay: "260ms" }}>
-              <Link href="/student" className="btn btn-primary">
-                Start learning smarter <Icon name="spark" size={16} weight="fill" />
-              </Link>
-              <Link href="/teacher" className="btn btn-ghost">See the teacher view</Link>
-            </div>
-            <div className="mt-10 flex items-center gap-6 text-sm text-ink-faint rise" style={{ animationDelay: "340ms" }}>
-              <span className="inline-flex items-center gap-1.5"><Icon name="shield" size={15} weight="duotone" /> No setup to explore</span>
-              <span className="inline-flex items-center gap-1.5"><Icon name="bolt" size={15} weight="duotone" /> Runs on GPT-class models</span>
-            </div>
-          </div>
-
-          {/* Live profile card — the product proof, floating over the cosmos */}
-          <div className="relative rise hidden lg:block" style={{ animationDelay: "260ms" }}>
-            <div className="glass rounded-3xl p-6 relative z-10 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
-              <div className="flex items-center justify-between mb-1">
-                <div>
-                  <div className="eyebrow">Brain Profile</div>
-                  <div className="font-display text-xl font-semibold">Daniel Rivera</div>
-                </div>
-                <span className="chip text-[0.66rem] py-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-success" /> live
-                </span>
-              </div>
-              <div className="grid place-items-center py-1">
-                <RadarChart data={DIMS} size={252} />
-              </div>
-              <div className="grid grid-cols-3 gap-2 mt-1">
-                {[
-                  ["Numeracy", "88", "var(--success)"],
-                  ["Retention", "42", "var(--danger)"],
-                  ["Overconf.", "+18", "var(--primary)"],
-                ].map(([l, v, c]) => (
-                  <div key={l} className="rounded-xl border border-line p-3 text-center">
-                    <div className="font-display text-lg font-semibold tabular" style={{ color: c }}>{v}</div>
-                    <div className="text-[10px] uppercase tracking-wider text-ink-faint">{l}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="absolute -top-4 -left-6 glass rounded-2xl px-4 py-3 z-20 floaty">
-              <div className="text-[11px] text-ink-faint">Next step</div>
-              <div className="text-sm font-semibold flex items-center gap-1.5"><Icon name="target" size={14} weight="duotone" /> Review · shorter lessons</div>
-            </div>
-            <div className="absolute -bottom-5 -right-5 glass rounded-2xl px-4 py-3 z-20 floaty" style={{ animationDelay: "1.4s" }}>
-              <div className="text-[11px] text-ink-faint">Retention low →</div>
-              <div className="text-sm font-semibold flex items-center gap-1.5"><Icon name="repeat" size={14} weight="duotone" /> Review in 2 days</div>
-            </div>
-          </div>
-        </div>
-
-        {/* scroll cue */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-ink-faint">
-          <span className="text-[11px] uppercase tracking-[0.2em]">Scroll</span>
-          <span className="w-[1px] h-8 bg-gradient-to-b from-primary/60 to-transparent" />
-        </div>
-      </section>
+      <BookHero />
 
       {/* Trust strip */}
       <section className="border-y border-line bg-card/40">
